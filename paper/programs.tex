@@ -1,0 +1,122 @@
+\section{The verification program}\label{app:programs}
+The folder \texttt{programs/} of the archive (\href{https://doi.org/10.5281/zenodo.25028106}{doi:10.5281/zenodo.25028106}) contains \texttt{glass\_check.py}, which recomputes the finite calibrations of this paper. It needs Python~3.8 or later and \texttt{numpy}. Run \mbox{\texttt{python -I -B glass\_check.py}} in that folder; it takes about a minute, and it stops with an error if a check fails. Most quantities are computed by two engines written separately. Engine~A builds the symmetrized generator from energy differences and diagonalizes it with \texttt{numpy}. Engine~B builds the jump rates from Gibbs weights and uses a different method for each quantity: a Cholesky factorization with block inverse iteration, or the Jacobi method for small matrices, in plain Python, for spectral gaps; Taylor series with scaling and squaring for heat kernels and traces; exact rational, integer or 50-digit decimal arithmetic where stated. Except where exact arithmetic is stated, the computations are in floating point on exact finite state spaces; they check the inequalities, the conventions and the constants of the proofs, not their asymptotic statements, and the slopes they print are fits over four temperatures.
+
+\emph{Shared and single computations.} The engines share the model's inputs (the Hamiltonian, the rates, the skeleton and the cells) and the routine that builds the cell projections $P_c$ from a Gibbs law, which each engine applies to its own weights. In part~\texttt{[2]} engine~A compares the ordered eigenvalues, $\lambda_j(D)\ge\mu_*\lambda_j(N)$, which is what Lemma~\ref{lem:trace} uses; engine~B only attempts a Cholesky factorization of the symmetrized matrix of $D-\mu_*N+10^{-9}I$, so its result is a shifted numerical form check, not a proof of $D\succeq\mu_*N$; and the inequalities at the five times are evaluated on engine~A's values, with engine~B's values as a cross-check. In part~\texttt{[1]} the Metropolis gaps and the comparison with \eqref{eq:cell} use engine~A only. In part~\texttt{[4]} the illustrative bottleneck set, its boundary and the exact Rayleigh quotient are computed once. The program does not check the results imported in this paper.
+\begin{enumerate}[label={\texttt{[\arabic*]}},leftmargin=2.2em]
+\item \emph{Frozen Ising cells} (Lemma~\ref{lem:cell}). Nearest-neighbour Ising cells of sizes $2\times2$ and $3\times3$ with free boundary, $J_0=8$ and $b=1$, under the heat bath with one clock per site. The program prints the gaps at $\beta=1.5,2,2.5,3$ and the slopes of $\log(1/\text{gap})$ fitted against $\beta$ with an intercept. For the $2\times2$ cell it checks that the gap equals $1-\tanh2\beta$, the eigenvalue of the total spin, whose slope tends to $4$; the $3\times3$ slope is only a fit. For the $2\times2$ cell it also checks all $2^8$ words of the exterior spins at the four temperatures, and that the free cell has the least gap and the Metropolis gap is at least the heat-bath gap; for the $3\times3$ cell it checks three exterior words at $\beta=3$.
+\item \emph{Whole tori} (Lemmas~\ref{lem:form}--\ref{lem:volume} and Theorem~\ref{thm:A}). A paramagnetic ring of six sites at $\beta=0$, the Ising model on the $2\times4$ torus at $\beta=1$ under heat bath and Metropolis dynamics, and on the $2\times5$ torus at $\beta=2$; the short axis is not cut and the cells wrap around it. For each, the frozen-cell gap $\mu_*$ is estimated numerically by enumerating all exterior words, and the program checks that the spectrum of $N$ has the multiplicities of Lemma~\ref{lem:spectrum}, the comparison of $D$ with $\mu_*N$ as described above (ordered eigenvalues in engine~A, the shifted Cholesky check in engine~B), and, at $t=1/4,1,4,16,64$, the information bound \eqref{eq:info}, the trace bound \eqref{eq:trace} at time $2t$ with $\mu_*$ and with $\mu_\ell$, the volume-weighted bound \eqref{eq:volume}, and the inequality \eqref{eq:ceiling} for $\sBK(t)$ and for $\seq(t)$.
+\item \emph{Slow refresh} (Proposition~\ref{prop:refresh}). One fair spin refreshed at rate $\eps$: $\sBK(1/\eps)=\log(1+e^{-1})$ for every $\eps$, and the right side of \eqref{eq:ceiling} with $\alpha=1$ is exceeded by $\log t$ once $\eps\le10^{-3}$.
+\item \emph{East model} (Section~\ref{sec:east}). For forced blocks of length $2^k$, $k\le5$, the program takes as an illustrative bottleneck the set of configurations not reachable from the vacancy-free one through configurations with at most $k$ vacancies \cite{cdg01}. This is not the set $A_*$ of \cite{cfm16} used in Lemma~\ref{lem:block}, and the program does not check that set or its count $\mathcal Z$. It checks that the configuration whose only vacancy is the rightmost site lies in the illustrative set, that every configuration on its internal boundary has $k+1$ vacancies, that $q_{\mathrm v}L_*\le\frac12$ and the two probability bounds used in Lemma~\ref{lem:block} hold, and, for $k\le3$, that the gap computed by both engines is at most the Rayleigh quotient of the indicator, computed in exact arithmetic. It compares a ring with its forced blocks. It checks the exponent inequality of Lemma~\ref{lem:block} at every integer $b_*$ from $64$ to $400$ in two exact computations, engine~A with the exact $q_{\mathrm v}=1/(1+2^{b_*})$ and engine~B with the bound $q_{\mathrm v}\le2^{-b_*}$ and integer exponents, and the chain of that proof on a grid of real $b_*$ in floating point and in 50-digit decimals. It evaluates the numbers of Theorem~\ref{thm:D} at $b_*=64$.
+\item \emph{Check register} (Lemma~\ref{lem:check}). The weight identity by enumeration and in closed form, in exact rational arithmetic, and the bound on $\lambda_\beta$, by engine~A in exact rational arithmetic and by engine~B in floating point.
+\end{enumerate}
+\clearpage
+\noindent The complete output of the program follows. It was produced by the tested version of \texttt{glass\_check.py}, with the SHA-256 below.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{4cafa5b16df24983e978cb8a0b3c517a}\\
+\texttt{af34e6ae1428d1584470dca7635901c1}
+\end{tabular}
+\end{center}
+In the output, \texttt{A} and \texttt{B} name the two engines, \texttt{A/B} is their largest discrepancy, and \texttt{mu\_l} is $\mu_\ell$ of \eqref{eq:mu}. In part~\texttt{[4]}, \texttt{q} is the vacancy density $q_{\mathrm v}$, \texttt{|bd|} is the size of the internal boundary of the illustrative set, \texttt{vac} the number of vacancies of its configurations, and \texttt{Rayleigh} the Rayleigh quotient of its~indicator.\par
+\medskip
+{\footnotesize
+\begin{verbatim}
+Finite checks for the paper on how long local thermal matter keeps slow modes
+====================================================================================
+[1] Frozen Ising cells, heat bath, unit clock per site (J0 = 8, b = 1)
+    2x2 free cell, gap at beta = 1.5, 2, 2.5, 3:
+      A: 4.945246e-03  6.707003e-04  9.079574e-05  1.228835e-05
+      B: 4.945246e-03  6.707003e-04  9.079574e-05  1.228835e-05
+      fitted slope of log(1/gap): 3.998460 (A) 3.998460 (B); slope of bound (3.2): 200
+      max relative difference A/B 1.2e-11; every gap above (3.2) (A): yes
+      gap = 1 - tanh(2 beta) = 2/(1 + e^(4 beta)), the total-spin eigenvalue (A): yes
+    3x3 free cell, gap at beta = 1.5, 2, 2.5, 3:
+      A: 4.295826e-05  7.720304e-07  1.402318e-08  2.560275e-10
+      B: 4.295826e-05  7.720304e-07  1.402317e-08  2.560244e-10
+      fitted slope of log(1/gap): 8.019935 (A) 8.019943 (B); slope of bound (3.2): 296
+      max relative difference A/B 1.2e-05; every gap above (3.2) (A): yes
+    2x2 cell, all 256 exterior words, beta = 1.5, 2, 2.5, 3 (1024 cases):
+      gap >= free gap, and Metropolis gap >= heat-bath gap: yes
+      max relative difference A/B 1.2e-11
+    3x3 cell at beta = 3, gap with exterior words (A):
+      all plus 9.632e-01, alternating 4.036e-06, half plus 2.929e-01
+      all >= free gap, A and B agree to 1e-4: yes
+[2] Whole tori: trace bound (3.7), information (3.8), volume (3.9), ceiling (2.2)
+    paramagnet ring, heat bath, beta = 0, l = 2:
+      n = 6, |S| = 3, cells of 1 and 1 and 1 sites, J0 = 0, zero modes 1
+      least positive eigenvalue of D 1.0000e+00; mu_* = 1.000000 (A) 1.000000 (B)
+      mu_l of (3.5) = 2.5e-01 <= mu_*: yes
+      t = 1: I(X0;X1) = 0.415699 <= log tr K_2 = 0.761568 <= (3.7) = 2.460226
+      spectrum of N as counted: yes; lambda_j(D) >= mu_* lambda_j(N) for all j (A): yes
+      shifted form check, Cholesky of D - mu_* N + 1e-9 I (B): yes
+      t = 1/4,1,4,16,64: (3.7), (3.8), (3.9), (2.2) hold (A): yes; A/B 3.5e-12
+    Ising 2x4, heat bath, beta = 1, l = 2:
+      n = 8, |S| = 4, cells of 2 and 2 sites, J0 = 6, zero modes 1
+      least positive eigenvalue of D 7.0436e-04; mu_* = 0.238406 (A) 0.238406 (B)
+      mu_l of (3.5) = 9.0e-67 <= mu_*: yes
+      t = 1: I(X0;X1) = 0.747353 <= log tr K_2 = 1.907646 <= (3.7) = 4.875825
+      spectrum of N as counted: yes; lambda_j(D) >= mu_* lambda_j(N) for all j (A): yes
+      shifted form check, Cholesky of D - mu_* N + 1e-9 I (B): yes
+      t = 1/4,1,4,16,64: (3.7), (3.8), (3.9), (2.2) hold (A): yes; A/B 1.3e-12
+    Ising 2x4, Metropolis, beta = 1, l = 2:
+      n = 8, |S| = 4, cells of 2 and 2 sites, J0 = 6, zero modes 1
+      least positive eigenvalue of D 7.9429e-04; mu_* = 0.270671 (A) 0.270671 (B)
+      mu_l of (3.5) = 9.0e-67 <= mu_*: yes
+      t = 1: I(X0;X1) = 0.745457 <= log tr K_2 = 1.805057 <= (3.7) = 4.792808
+      spectrum of N as counted: yes; lambda_j(D) >= mu_* lambda_j(N) for all j (A): yes
+      shifted form check, Cholesky of D - mu_* N + 1e-9 I (B): yes
+      t = 1/4,1,4,16,64: (3.7), (3.8), (3.9), (2.2) hold (A): yes; A/B 1.2e-12
+\end{verbatim}
+\newpage
+\begin{verbatim}
+    Ising 2x5, heat bath, beta = 2, l = 3:
+      n = 10, |S| = 4, cells of 4 and 2 sites, J0 = 6, zero modes 1
+      least positive eigenvalue of D 1.7374e-08; mu_* = 0.001822 (A) 0.001822 (B)
+      mu_l of (3.5) = 8.3e-195 <= mu_*: yes
+      t = 1: I(X0;X1) = 0.693406 <= log tr K_2 = 2.824407 <= (3.7) = 6.925325
+      spectrum of N as counted: yes; lambda_j(D) >= mu_* lambda_j(N) for all j (A): yes
+      shifted form check, Cholesky of D - mu_* N + 1e-9 I (B): yes
+      t = 1/4,1,4,16,64: (3.7), (3.8), (3.9), (2.2) hold (A): yes; A/B 6.5e-13
+[3] Slow refresh (one fair spin, H = 0, refresh rate eps): the rate comparison is needed
+    eps = 1e-01: s_BK(1/eps) = 0.313262 (A) 0.313262 (B); log t =  2.30;
+      right side of (2.2) with alpha = 1: 5.77, with alpha = eps: 8.08
+    eps = 1e-03: s_BK(1/eps) = 0.313262 (A) 0.313262 (B); log t =  6.91;
+      right side of (2.2) with alpha = 1: 5.77, with alpha = eps: 12.68
+    eps = 1e-06: s_BK(1/eps) = 0.313262 (A) 0.313262 (B); log t = 13.82;
+      right side of (2.2) with alpha = 1: 5.77, with alpha = eps: 19.59
+[4] East model: forced blocks, ring comparison, and the separation (Theorem D)
+    forced blocks of length 2^k; illustrative bottleneck V^c, V = words reachable with <= k
+    vacancies (not the set of Lemma 6.1, whose set and count are imported, not checked here)
+      k  q        |bd|  vac   gap (A)    gap (B)    Rayleigh   ok
+      1  1/4         1    2   1.340e-01  1.340e-01  2.500e-01  yes
+      1  1/16        1    2   3.175e-02  3.175e-02  6.250e-02  yes
+      2  1/8         2    3   4.497e-03  4.497e-03  2.594e-02  yes
+      2  1/32        2    3   2.536e-04  2.536e-04  1.509e-03  yes
+      3  1/16       14    4   5.822e-05  5.822e-05  1.814e-03  yes
+      3  1/64       14    4   6.201e-07  6.201e-07  2.720e-05  yes
+      4  1/32      311    5   -          -          8.430e-05  yes
+      4  1/128     311    5   -          -          3.289e-07  yes
+      5  1/64    18897    6   -          -          2.441e-06  yes
+    ring n = 8, blocks of 4, q = 0.2:
+      forced eigenvalues >= ring eigenvalues: yes; two zero modes, frozen word isolated: yes
+      tr ring >= tr forced = product of blocks, t = 1,4,16,64: yes; A/B 1.3e-13
+    ring n = 8, blocks of 2, q = 0.2:
+      forced eigenvalues >= ring eigenvalues: yes; two zero modes, frozen word isolated: yes
+      tr ring >= tr forced = product of blocks, t = 1,4,16,64: yes; A/B 1.4e-13
+    Lemma 6.1: log2(4 L q^(k-1) 2^(3(k+1)+C(k,2))/k!) <= -b*^2/3
+      exact, every integer b* = 64..400: q = 1/(1+2^b*) (A): yes; q <= 2^-b* (B): yes
+      least margin 682.7 bits (A) 682.7 bits (B), at b* = 64
+      real b* = 64..400, step 0.01, through -b*^2/2 + 9b*/2 + 2 - log2 k!:
+      violations 0 (A, floating point) 0 (B, 50 digits); least margin 682.7 bits
+    b* = 64: beta = 44.3614, log t_beta = 946.38
+      East, log s_BK(t_beta) >= -44.8290 (A) -44.8290 (B)
+      Theorem A, d = 1, b = 1, J0 = 1, q = 2, alpha = 1: log s < -183.1130 (A) -183.1130 (B)
+[5] Check register and its weight (Lemma B.4), exact rational arithmetic
+    sum over the 2^11 even assignments = [(r+1/r)^12 + (prod s)(r-1/r)^12]/2
+      at r = 2, 3, 7/2 and all 13 sign classes (A: enumeration, B: closed form): yes
+    lambda = (1 - tanh^12 x)/(1 + tanh^12 x) <= 24 e^(-2x) at e^x = 1.01..21: yes
+      largest ratio 0.499877 (A, exact) 0.499877 (B, floating point)
+====================================================================================
+All checks passed.
+\end{verbatim}
+}

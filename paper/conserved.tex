@@ -1,0 +1,47 @@
+\section{Conserved and synchronous dynamics: proof of Theorem~\texorpdfstring{\ref*{thm:C}}{C}}\label{sec:conserved}
+
+\subsection{Kawasaki dynamics}
+
+Part~(a) of Theorem~\ref{thm:C} is proved in Appendix~\ref{app:kawasaki} by a recursive bisection in the manner of Cancrini, Cesi and Martinelli, who proved a gap of the form $e^{-c(\beta)\ell^{d-1}}$ for the nearest-neighbour lattice gas with every boundary condition, temperature and density \cite[Theorem~2.1 and Section~4]{ccm99}. Their comparison of the distribution of the particle split uses partition functions; we replace it by a two-configuration splice like \eqref{eq:splice}, which makes the temperature cost explicit and linear in $\beta$ for the whole class of finite-range interactions. The polynomial factors accumulated over the $O(\log\ell)$ levels of the recursion give the term $C_1[\log(\ell+2)]^2$, independent of $\beta$; it is present even without interactions and is an artefact of the proof.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(b)]
+Take the skeleton of Definition~\ref{def:skeleton} with width $b$ on a torus whose sides all exceed $\ell$, so that every cell is a box of maximum side less than $\ell$. Work on the space $L^2(\pi_M)$ of the canonical Gibbs law with $M$ particles and let $P_c=\E_{\pi_M}[\,\cdot\mid X_{V\setminus c}]$. Given the configuration outside $c$, the number of particles in $c$ is fixed, so $P_c$ integrates over the canonical law of the cell with that particle number and with the exterior frozen. Given the skeleton word $\sigma$ and the cell particle numbers $(m_c)$, whose sum is $M$ minus the number of particles in $\sigma$, the cells are independent by Lemma~\ref{lem:skeleton}(c), and $L^2(\pi_M)$ is the orthogonal direct sum over $(\sigma,(m_c))$ of tensor products of the cell spaces, of dimensions $\binom{v_c}{m_c}$. As in Lemma~\ref{lem:spectrum}, the $P_c$ commute and the joint eigenspaces have dimensions $\sum_{\sigma,(m_c)}\prod_{c\in E}(\binom{v_c}{m_c}-1)$.
+
+Drop the exchanges that are not inside a cell; this lowers the Dirichlet form. With the exterior frozen, the exchanges inside $c$ form the Kawasaki dynamics of the box $c$, so by \eqref{eq:K1} and the monotonicity of $g_{\mathrm K}$ in $\ell$, $D_{\mathrm K}\succeq g_{\mathrm K}(\ell,\beta)\sum_c(I-P_c)$. The min--max argument of Lemma~\ref{lem:trace} gives
+\begin{equation*}
+ \tr_Me^{-tD_{\mathrm K}}\le\sum_{\sigma,(m_c)}\prod_c\Bigl(1+\Bigl(\tbinom{v_c}{m_c}-1\Bigr)e^{-tg_{\mathrm K}}\Bigr)\le2^{|S|}\prod_c\sum_{m=0}^{v_c}\Bigl(1+\Bigl(\tbinom{v_c}{m}-1\Bigr)e^{-tg_{\mathrm K}}\Bigr),
+\end{equation*}
+where dropping the constraint on $\sum_cm_c$ only adds terms. The inner sum is at most $(v_c+1)+2^{v_c}e^{-tg_{\mathrm K}}$. If $tg_{\mathrm K}\ge\ell^d$, each factor is at most $v_c+2\le\ell^d+2$, and by Lemma~\ref{lem:skeleton}(a) and~(e),
+\begin{equation*}
+ s_{\mathrm K}(t)\le\frac{2db\log2}{\ell}+\frac{2^d\log(\ell^d+2)}{\ell^d}\le\frac{C_{\mathrm K}}{\ell},
+\end{equation*}
+since $\ell^d+2\le3^{\ell^{d-1}}$ for $d\ge2$ and $\ell\ge1$. The condition $tg_{\mathrm K}\ge\ell^d$ is the stated condition on $\log t$. For the last statement, $s_{\mathrm K}(t)\le\log2<C_{\mathrm K}$, so $\ell=\lfloor C_{\mathrm K}/s\rfloor+1$ satisfies $\ell<2C_{\mathrm K}/s$, all sides exceed $\ell$, and $C_{\mathrm K}/\ell<s$; the condition must fail at this $\ell$, and its right side increases~with~$\ell$.
+\end{proof}
+
+The count of particle-number sectors costs $O(\log\ell/\ell^d)$ per site when all sides exceed $\ell$. On thin tori the number of cells can be of order $n/\ell$, and the same argument gives a cost of order $\log\ell/\ell$.
+
+\subsection{Synchronous automata}\label{sec:pca}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(c)]
+\emph{The two-frame law.} The stationary one-step law of a pair of frames is $\Pi(x,y)=\pi(x)\prod_ik_i(y_i\mid x)$. It is a strictly positive Gibbs law on two layers,
+\begin{equation*}
+ \log\Pi=-\sum_A\Phi_A(x_A)+\sum_i\log k_i(y_i\mid x_{B_R(i)}),
+\end{equation*}
+whose terms have spatial diameter at most $B$. Put two registers, $x_i$ and $y_i$, at each site $i$. The incidence scale of a register is at most $J'$: an input register $x_i$ meets the terms of $\pi$ and at most $|B_R(i)|$ write terms, and an output register $y_i$ meets one write term. Each register therefore has conditional probabilities at least $e^{-J'}/q$.
+
+\emph{Separator.} Take the skeleton of width $B$ and condition on $Z=(X_S,Y_S)$. By Lemma~\ref{lem:skeleton}(c) applied to the two-layer law, the pair cells $(X_c,Y_c)$ are conditionally independent given $Z$, and every value of $Z$ has positive probability. Let $U$ be the conditional expectation from $L^2(Y,Z)$ to $L^2(X,Z)$ under $\Pi$, and let $V_X,V_Y$ be the isometries that embed functions of one frame into functions of the frame and $Z$. Since $\E[\E[g(Y)\mid X,Y_S]\mid X]=\E[g(Y)\mid X]$, we have $K=V_X^*UV_Y$, and by the variational characterization of singular values, $\sigma_i(K)\le\sigma_i(U)$ for every $i$. With the probabilities of $Z$ as weights, $U$ is the direct sum over the values $z$ of $Z$ of tensor products $\bigotimes_cU_{c,z}$ of pair-cell conditional expectations.
+
+\emph{One pair cell.} Fix $c$ and $z$. The pair cell has at most $2\ell^d$ registers, and a sweep as in Lemma~\ref{lem:cell}, applied to the pair cell with its registers ordered site by site, sees crossing terms of total oscillation at most $12BJ'\ell^{d-1}$. The canonical-path argument of Lemma~\ref{lem:cell} then shows that the sum of the single-register heat baths of the pair cell has gap at least $g_\ell=e^{-J'-24BJ'\ell^{d-1}}/(2q\ell^d)$. Apply this to a function $f(Y_c)$: the input-register terms vanish, and each output-register term is at most $\E[\Var(f\mid X_c,Z)\mid Z]$, because conditioning on more variables decreases the average conditional variance. Hence
+\begin{equation*}
+ \Var(f\mid Z)\le v_cg_\ell^{-1}\E[\Var(f\mid X_c,Z)\mid Z],
+\end{equation*}
+\begingroup\firmlines and by the decomposition of variance, $\|U_{c,z}f\|^2\le(1-g_\ell/v_c)\|f\|^2\le(1-\eta_\ell)\|f\|^2$ for $f$ orthogonal to the constants. Both frame spaces of the cell have dimension $q^{v_c}$, and $U_{c,z}$ has the singular value $1$ on the constants.\par\endgroup
+
+\emph{Traces.} The singular values of $U$ are, over the $q^{2|S|}$ values of $z$, the products of singular values of the $U_{c,z}$. Hence
+\begin{equation*}
+ \tr(K^*K)^t=\sum_i\sigma_i(K)^{2t}\le\sum_i\sigma_i(U)^{2t}\le q^{2|S|}\prod_c\bigl(1+(q^{v_c}-1)(1-\eta_\ell)^t\bigr),
+\end{equation*}
+and $(1-\eta_\ell)^t\le e^{-\eta_\ell t}$. H\"older's inequality for Schatten norms gives $\|K^t\|_{\HS}\le\|K\|_{2t}^t$ and $|\tr K^{2t}|\le\|K^{2t}\|_1\le\|K\|_{2t}^{2t}$, where $\|K\|_{2t}^{2t}=\tr(K^*K)^t$; neither step requires $K$ to be normal. The information bound is the Jensen step of Lemma~\ref{lem:info}, which uses only stationarity. Finally, if $t\eta_\ell\ge2\ell^d\log q$, each factor $(q^{v_c}-1)e^{-\eta_\ell t}$ is at most $q^{-\ell^d}\le1/\ell$, there are at most $n$ cells, and $|S|\le2dBn/\ell$.
+\end{proof}
+
+For a thermal automaton with $J\le\beta J_0$ and $k_i\ge q^{-1}e^{-\beta c_0}$, normalization of each row gives $\osc\log k_i\le\log(qe^{\beta c_0}-q+1)\le q\beta c_0$, so $J'=O(\beta)$ for all $\beta>0$ and the time needed for the bound is $\log t=O(\beta\ell^{d-1}+\log\ell+1)$, with no dependence on the volume. Conditional independence of the writes is used: a random coin shared by all sites would break the factorization of the pair cells. If $K$ is reversible, $\tr(K^*K)^t=\tr K^{2t}$.

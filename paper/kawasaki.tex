@@ -1,0 +1,65 @@
+\section{The Kawasaki cell gap}\label{app:kawasaki}
+
+This appendix proves Theorem~\ref{thm:C}(a). Let $\Lambda$ be a box with sides at most $\ell$ and $v=|\Lambda|$ sites, let $\omega$ be a fixed configuration outside $\Lambda$, and let $H_\Lambda(\eta)$ collect the terms meeting $\Lambda$, evaluated at $(\eta,\omega)$, with diameters at most $b$ and incidence scale at most $J_0$. For a particle number $M$ let $\nu_M$ be the canonical law on $\{\eta\in\{0,1\}^\Lambda:\sum\eta=M\}$. Kawasaki dynamics has Dirichlet form
+\begin{equation*}
+ \cE(f)=\sum_{\{\eta,\eta'\}}\min\{\nu_M(\eta),\nu_M(\eta')\}\,|f(\eta)-f(\eta')|^2,
+\end{equation*}
+the sum running over unordered pairs related by the exchange of the occupations of a nearest-neighbour pair of sites in $\Lambda$. Let $\gamma(\Lambda)$ be the largest inverse spectral gap over all such boxes of the same shape, all exterior configurations, all Hamiltonians in the class, and all particle numbers with more than one configuration, and $\gamma=0$ when there is no such particle number. Removing terms keeps a Hamiltonian in the class, which makes the induction below possible.
+
+\subsection{Decoupling}
+Cut $\Lambda$ by a hyperplane perpendicular to one of its axes into boxes $A$ and $B$, halving that side up to rounding, and let $H_{\mathrm{cut}}$ be the sum of the terms meeting both. These terms meet sites within distance $b$ of the cut, so $\osc(H_{\mathrm{cut}})\le6bJ_0\ell^{d-1}$. Let $\nu$ be the canonical law of $H_\Lambda-H_{\mathrm{cut}}$ with $M$ particles. Given $N_A=i$, the configurations in $A$ and $B$ are independent under $\nu$, with canonical laws of boxes in the class. Put $p_i=\nu(N_A=i)$ and $g_i=\nu(f\mid N_A=i)$; the feasible values of $i$ form an interval. Then
+\begin{equation*}
+ \Var_\nu f=\E_\nu\Var(f\mid N_A)+\Var_p(g).
+\end{equation*}
+
+\subsection{The split distribution}
+Let $i\le j\le k$, and let $\eta$ and $\eta'$ have $i$ and $k$ particles in $A$. Exchange between the two configurations the occupations of a growing prefix of $A$, in the slice order of Lemma~\ref{lem:cell} (slice by slice along one axis of $A$, in a fixed order within each slice); each step changes the count of the first configuration in $A$ by at most one, and the full exchange gives it $k$, so a least prefix gives it exactly $j$. Do the same in $B$, in its own slice order, until its count in $B$ is $M-j$. The new pair has $A$-counts $j$ and $i+k-j$, both totals equal $M$, and the two prefix lengths recover the old pair, so each new pair has at most $(v+1)^2$ preimages. Because the prefixes follow the slice order, the terms of $H_\Lambda-H_{\mathrm{cut}}$ that straddle a prefix boundary have total oscillation at most $6bJ_0\ell^{d-1}$ in each daughter, as in \eqref{eq:crossing}; as in \eqref{eq:splice}, only these terms change the sum of the two energies, each by at most twice its oscillation, so the change is at most $2\cdot2\cdot6bJ_0\ell^{d-1}=24bJ_0\ell^{d-1}$. Hence, with $F=(v+1)^2e^{24b\beta J_0\ell^{d-1}}$,
+\begin{equation*}
+ p_ip_k\le F\,p_jp_{i+k-j}\qquad(i\le j\le k).
+\end{equation*}
+For a cut $(j,j+1)$ of the interval of feasible values, apply this at $j$ and at $j+1$; for each value of $i+k$ there are at most $v+1$ pairs, so $\sum_{i\le j<k}p_ip_k\le(v+1)F\min\{p_j,p_{j+1}\}$. Telescoping $g_k-g_i$ and the Cauchy--Schwarz inequality give
+\begin{equation*}
+ \Var_p(g)\le v(v+1)F\sum_j\min\{p_j,p_{j+1}\}\,|g_{j+1}-g_j|^2 .
+\end{equation*}
+
+\subsection{Moving particles across the cut}
+Add auxiliary exchanges of any site of $A$ with any site of $B$, with Metropolis acceptance for $\nu$, and let $\cE_{\mathrm{long}}$ be their Dirichlet form and $w_j$ their stationary flow between the sectors $j$ and $j+1$. Every configuration in either sector has an exchange to the other, and an exchange changes the energy by at most $2J_0$, so $w_j\ge e^{-2\beta J_0}\min\{p_j,p_{j+1}\}$. For an exchange from $\eta$ in sector $j$ to $\eta'$ in sector $j+1$, write $g_{j+1}-g_j$ as $(g_{j+1}-f(\eta'))+(f(\eta')-f(\eta))+(f(\eta)-g_j)$, square, bound by three times the sum of the squares, and average over the exchanges with their flows. Each configuration has at most $v^2$ exchanges, each of rate at most one, so
+\begin{equation*}
+ \sum_jw_j|g_{j+1}-g_j|^2\le3\,\cE_{\mathrm{long}}(f)+6v^2\,\E_\nu\Var(f\mid N_A).
+\end{equation*}
+
+\subsection{Long exchanges from short ones}
+Exchange $a\in A$ with $b'\in B$ by adjacent exchanges along a shortest lattice path from $a$ to $b'$ and back, at most $2d\ell$ steps; steps between equal occupations do nothing. For fixed $a,b'$ and step number, the intermediate configuration is a fixed permutation of the initial one, so it determines it; it differs from it on at most $d\ell+1$ sites, so their weights differ by a factor at most $e^{\beta J_0(d\ell+1)}$, and each adjacent exchange is accepted with probability at least $e^{-2\beta J_0}$. Telescoping along the paths and summing over endpoints and step numbers,
+\begin{equation*}
+ \cE_{\mathrm{long}}(f)\le v^2(2d\ell)^2e^{\beta J_0(d\ell+3)}\,\cE^\nu(f),
+\end{equation*}
+where $\cE^\nu$ is the Kawasaki form of $\Lambda$ under $\nu$.
+
+\subsection{Inside the daughters}
+Given $N_A=i$ the law is a product of the canonical laws of $A$ and $B$, so $\Var(f\mid N_A=i)$ is at most the sum of the two expected conditional variances, and
+\begin{equation*}
+ \E_\nu\Var(f\mid N_A)\le\max\{\gamma(A),\gamma(B)\}\,\cE^\nu(f).
+\end{equation*}
+
+\subsection{One step}
+Combining C.1--C.5, with $\gamma_*=\max\{1,\gamma(A),\gamma(B)\}$,
+\begin{equation*}
+ \Var_\nu f\le\Bigl[\gamma_*+v(v+1)Fe^{2\beta J_0}\bigl(3v^2(2d\ell)^2e^{\beta J_0(d\ell+3)}+6v^2\gamma_*\bigr)\Bigr]\cE^\nu(f).
+\end{equation*}
+The density of the true law $\mu$ with respect to $\nu$ is proportional to $e^{-\beta H_{\mathrm{cut}}}$, so it lies between $m$ and $me^{\beta\osc(H_{\mathrm{cut}})}$ for some $m>0$. Hence $\Var_\mu f\le\nobreak\E_\mu(f-\nobreak\E_\nu f)^2\le\nobreak me^{\beta\osc(H_{\mathrm{cut}})}\Var_\nu f$, while every Metropolis flow, a minimum of two endpoint weights, satisfies
+\begin{equation*}
+ \min\{\nu(\eta),\nu(\eta')\}\le m^{-1}\min\{\mu(\eta),\mu(\eta')\},
+\end{equation*}
+so $\cE^\nu\le m^{-1}\cE^\mu$. The factors $m$ cancel, and restoring the cut terms costs the single factor $e^{\beta\osc(H_{\mathrm{cut}})}\le e^{6b\beta J_0\ell^{d-1}}$. The exponents are $24b\beta J_0\ell^{d-1}$ from $F$, $2\beta J_0$ from C.3, $(d\ell+3)\beta J_0$ from C.4 and $6b\beta J_0\ell^{d-1}$ from the cut; since $d\ell+5\le(d+5)\ell^{d-1}$ for $d\ge2$, they add up to at most $(30b+d+5)\beta J_0\ell^{d-1}$, and
+\begin{equation*}
+ \gamma(\Lambda)\le C_d(v+1)^{10}(\ell+1)^2e^{(30b+d+5)\beta J_0\ell^{d-1}}\max\{1,\gamma(A),\gamma(B)\}.
+\end{equation*}
+
+\subsection{Recursion}
+Split the daughters again, cycling through the axes that still have length at least $2$, and stop when all sides are $1$; a box with all sides $1$ has $\gamma=0$. After a round of at most $d$ splits every side has been halved up to rounding. Along any chain of the recursion, a split in round $r+1$ occurs only if some side after $r$ rounds is at least $2$, and then the maximum side after $r$ rounds is at most $\lceil\ell\cdot2^{-r}\rceil\le2\ell\cdot2^{-r}$. The exponents of the rounds that occur are therefore bounded by the terms of the geometric majorant
+\begin{equation*}
+ (30b+d+5)\beta J_0\sum_{r\ge0}d\,(2\ell\cdot2^{-r})^{d-1}=\frac{d\,2^{d-1}(30b+d+5)}{1-2^{1-d}}\,\beta J_0\ell^{d-1}\le C_0\beta J_0\ell^{d-1},
+\end{equation*}
+because $30b+d+5\le60b+4d+16$ and $C_0$ carries a further factor $2$; the constant $C_0$ of \eqref{eq:K1} is thus generous by more than a factor $4$, and we keep it as stated. There are at most $d\lceil\log_2\ell\rceil+d$ splits along a chain, each contributing at most $C\log(\ell+2)$ through its polynomial factor, which gives $C_1[\log(\ell+2)]^2$ with $C_1$ depending only on $d$. This proves \eqref{eq:K1}. \qed
+
+The temperature enters only through the splice in C.2, the acceptance bounds and the restoration of the cut terms, each linear in $\beta$; the bisection scheme and the gap estimate of the form $e^{-c(\beta)\ell^{d-1}}$ for the nearest-neighbour lattice gas are due to Cancrini, Cesi and Martinelli \cite[Theorem~2.1 and Section~4]{ccm99}.

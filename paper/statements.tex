@@ -1,0 +1,181 @@
+\section{Setting and main results}\label{sec:statements}
+
+\subsection{Lattice, Hamiltonian and dynamics}
+Let $V=\prod_{j=1}^d\Z/L_j\Z$ be a rectangular torus with $n=|V|$ sites, $d\ge1$, $L_j\ge1$, carrying the periodic $\ell^\infty$ distance. Each site takes one of $q\ge2$ letters, and $\Omega=[q]^V$. A finite-range Hamiltonian is a finite sum $H=\sum_A h_A$ of real functions $h_A$ of $x_A$, each with support $A$ of diameter at most the integer $b\ge1$. Its incidence scale is
+\begin{equation*}
+ J_0=\max_{i\in V}\sum_{A\ni i}\osc(h_A),\qquad \osc(h)=\max h-\min h .
+\end{equation*}
+The terms may depend on position. For $\beta\ge0$ the Gibbs law is $\pi(x)=Z^{-1}e^{-\beta H(x)}$, and $T=1/\beta$ is the temperature in units with $k_{\mathrm B}=1$.
+
+A \emph{dynamics} is a continuous-time Markov chain on $\Omega$, reversible with respect to $\pi$. We write its generator as $-D$, so that $D$ is a nonnegative self-adjoint operator on $L^2(\pi)$, and $K_t=e^{-tD}$. Time is measured in attempted updates per site. The heat bath has
+\begin{equation*}
+ \DHB=\sum_{i\in V}(I-G_i),\qquad G_if=\E_\pi[f\mid X_{V\setminus\{i\}}],
+\end{equation*}
+that is, each site is resampled at rate one from its conditional law. All results except Theorems~\ref{thm:C} and~\ref{thm:D} assume the \emph{rate comparison}
+\begin{equation}\label{eq:rate}
+ D\succeq\alpha\DHB\quad\text{for some }\alpha>0,\qquad\text{i.e.}\quad\langle f,Df\rangle_\pi\ge\alpha\langle f,\DHB f\rangle_\pi\ \text{ for all }f.
+\end{equation}
+The heat bath has $\alpha=1$. Metropolis dynamics, which at rate one proposes a uniformly chosen different letter at a site and accepts with probability $\min\{1,\pi(x')/\pi(x)\}$, has $\alpha=1/(q-1)$ (Lemma~\ref{lem:metropolis}). More generally \eqref{eq:rate} holds whenever every single-site move has a rate at least $\alpha$ times its heat-bath rate.
+
+\subsection{Two dynamical entropies}
+For $t\ge0$ define
+\begin{equation*}
+ \sBK(t)=\frac1n\log\tr e^{-tD},\qquad \seq(t)=\frac1nI(X_0;X_t)\quad\text{with }X_0\sim\pi .
+\end{equation*}
+The trace is the ordinary trace on the $q^n$-dimensional space $L^2(\pi)$; it equals $\sum_xK_t(x,x)$, the sum of the return probabilities. Since the eigenvalues $0=\lambda_1\le\lambda_2\le\dots$ of $D$ are nonnegative and $\lambda_1=0$, the function $\sBK$ is nonincreasing, $\sBK(0)=\log q$ and $0<\sBK(t)\le\log q$ for $t>0$. We call $\sBK(t)$ the trace entropy, or the density of slow modes, at time $t$. Biroli and Kurchan define the time-resolved configurational entropy as the logarithm of the heat trace restricted to an energy shell, without the factor $1/n$ \cite[Section~IV, Eq.~(25)]{bk01}. The restricted trace is a sum of fewer nonnegative diagonal entries, so every upper bound below applies to its logarithm per site a fortiori, whenever that logarithm is positive. The lower bounds of Theorems~\ref{thm:B} and~\ref{thm:D} are for the unrestricted trace $\sBK$ only. The quantity $\seq$ is the information that the configuration at time $t$ keeps about the equilibrium configuration at time $0$, per site; it satisfies $\seq(t)\le\sBK(2t)$ (Lemma~\ref{lem:info}).
+
+\subsection{The ceiling}
+
+\begin{mainthm}[The ceiling]\label{thm:A}
+Assume \eqref{eq:rate} and put $\CB=2db\log q+1$. For every $t>0$, with $s=\sBK(t)$,
+\begin{equation}\label{eq:ceiling}
+\begin{aligned}
+ \log t&<12\,bJ_0\beta\Bigl(\frac{2\CB}{s}\Bigr)^{d-1}+\beta J_0+2d\log\frac{2\CB}{s}+\log\frac{q\log q}{\alpha}\\
+ &\le13\,bJ_0\beta\Bigl(\frac{2\CB}{s}\Bigr)^{d-1}+2d\log\frac{2\CB}{s}+\log\frac{q\log q}{\alpha}.
+\end{aligned}
+\end{equation}
+The same holds with $\log(2t)$ in place of $\log t$ when $s=\seq(t)>0$, and with any $s$ in $(0,\sBK(t)]$ or $(0,\seq(t)]$ in place of the entropy. The bound holds for every $\beta\ge0$ and on every rectangular torus, with constants that depend only on $d,b,q,J_0$ and $\alpha$; in particular it is uniform in~the~volume.
+\end{mainthm}
+
+Theorem~\ref{thm:A} bounds the time up to which a prescribed density $s$ of slow modes can persist. At the relaxation time $\tau=1/\lambda_2(D)$ it reads $\log\tau<\Phi(\sBK(\tau))$, with $\Phi$ the right side of \eqref{eq:ceiling}, and along the uniform families of Corollary~\ref{cor:kauzmann}, with fixed $d,b,q,J_0$, $\beta\le\beta_1$ and $\alpha\ge\alpha_0>0$, the densities $\sBK(\tau)$ and $\seq(\tau)$ vanish if $\tau\to\infty$.
+
+\begin{corollary}[Adam--Gibbs and Arrhenius forms]\label{cor:forms}
+Under the hypotheses of Theorem~\ref{thm:A}, in $d=2$, reading $1/T$ as $\beta$ (also at $\beta=0$),
+\begin{equation*}
+ \log t<\frac{26\,bJ_0\CB}{T\,s}+4\log\frac{2\CB}{s}+\log\frac{q\log q}{\alpha},
+\end{equation*}
+and in $d=1$, $t<(q\log q/\alpha)\,e^{13b\beta J_0}(2\CB/s)^2$.
+\end{corollary}
+
+The first display has the Adam--Gibbs form
+\begin{equation*}
+ \log t<A/(Ts)+O(\log(1/s)),\quad\text{with}\quad A=26bJ_0\CB.
+\end{equation*}
+For the two-dimensional Ising model, with $q=2$, $b=1$ and $J_0=8$, this is
+\begin{equation*}
+ A=208(4\log2+1)\approx785.
+\end{equation*} It relates a free time $t$ to the slow-mode density $s=\sBK(t)$ at that time, not the relaxation time $\tau(T)$ to the calorimetric configurational entropy $s_c(T)$. In $d=1$ the ceiling is Arrhenius~in~form.
+
+\begin{corollary}[Vanishing density of slow modes]\label{cor:kauzmann}
+Fix $d,b,q,J_0$, $\beta_1<\infty$ and $\alpha_0>0$. For every $\eps>0$ there is $t_\eps$ such that $\sBK(t)\le\eps$ and $\seq(t)\le\eps$ for all $t\ge t_\eps$, for every torus, every Hamiltonian with these parameters, every $\beta\in[0,\beta_1]$ and every dynamics satisfying \eqref{eq:rate} with $\alpha\ge\alpha_0$. The number $\cN_t$ of eigenvalues of $D$ in $[0,1/t]$, counted with multiplicity, satisfies
+\begin{equation*}
+ \frac1n\log\cN_t\le\sBK(t)+\frac1n .
+\end{equation*}
+Consequently, along any sequence in this class whose relaxation times $\tau=1/\lambda_2(D)$ diverge, the number of sites $n$ diverges, and $\sBK(\tau)$, $\seq(\tau)$ and the per-site growth rate $n^{-1}\log\cN_\tau$ of the number of modes with lifetime at least $\tau$ tend to zero.
+\end{corollary}
+
+One may read Corollary~\ref{cor:kauzmann} as a dynamical analogue of Kauzmann's entropy crisis, but only as an interpretation. It is a uniform form of $\sBK(t)\to0$ as $t\to\infty$, and it applies to every divergence of $\tau$ in the class, including the divergence with the volume in an ordered phase (Proposition~\ref{prop:spectator}); it detects no thermodynamic transition and says nothing about an equilibrium entropy. A single slow mode can have a diverging lifetime while its density~vanishes.
+
+The ceiling does not bound the equilibrium entropy.
+
+\begin{proposition}[Spectator spins]\label{prop:spectator}
+Let $H$ be a finite-range Hamiltonian on $[q]^V$ and $\DHB$ its heat bath at inverse temperature $\beta$. Give every site an extra spin $\sigma_i\in\{-1,1\}$ that does not enter the energy: the alphabet is $[q]\times\{-1,1\}$ and $H'(x,\sigma)=H(x)$. Then $H'$ has the same $d,b,J_0$, its heat bath $D'_{\mathrm{HB}}$ satisfies \eqref{eq:rate} with $\alpha=1$, every eigenvalue of $\DHB$ is an eigenvalue of $D'_{\mathrm{HB}}$, $\lambda_2(D'_{\mathrm{HB}})\le\lambda_2(\DHB)$, and the Shannon entropy of the new Gibbs law is that of $\pi$ plus $n\log2$. In particular, take a sequence of such $H$ with fixed $d,b,q,J_0$ and fixed $\beta$ whose relaxation times diverge, for instance the nearest-neighbour Ising model at a fixed low temperature on the square $[0,L)^2$ with free boundary, regarded as a Hamiltonian on $(\Z/L\Z)^2$ with no terms across the seam as in Section~\ref{sec:attainment-statement}, whose relaxation time diverges as $L\to\infty$ \cite[Section~6.5, Eq.~(6.30)]{mart99}. With spectators, the sequence has diverging relaxation times and equilibrium entropy at least $\log 2$ per site, while its trace entropy at the relaxation time tends to zero by Corollary~\ref{cor:kauzmann}.
+\end{proposition}
+
+Reversibility alone does not suffice; the rate comparison \eqref{eq:rate} is needed.
+
+\begin{proposition}[Slow refresh]\label{prop:refresh}
+Let $H=0$, $q=2$ and $D=\eps\DHB$ with $\eps>0$, a dynamics reversible with respect to the uniform law in which every site is refreshed at rate $\eps$. Then $\sBK(t)=\log(1+e^{-\eps t})$ and $\seq(t)=\log2-h\bigl((1-e^{-\eps t})/2\bigr)$, with $h$ the binary entropy. At $t=1/\eps$ both are positive constants independent of $\eps$, while $\log t=\log(1/\eps)$ is unbounded. Hence no bound of the form $\log t\le\Phi(s;d,b,q,J_0,\beta)$ holds for all reversible dynamics.
+\end{proposition}
+
+\subsection[Attainment, conserved and synchronous dynamics, and kinetic constraints]{Attainment, conserved and synchronous dynamics,\\and kinetic constraints}\label{sec:attainment-statement}
+
+The second result shows that the ceiling is attained by a fixed material. For a Hamiltonian $H$ on the orthant $\N^d$ and an integer $L$, let $H_L$ be the sum of those terms of $H$ whose support lies in the box $[0,L)^d$, regarded as a Hamiltonian on the torus $(\Z/L\Z)^d$ with no terms across the seam, and let $s_L(t)$ be the trace entropy (without energy shell) of its unit-rate heat bath.
+
+\begin{mainthm}[The ceiling is attained up to polylogarithms]\label{thm:B}
+Let $d\ge2$ and $p=d-1$. There are a finite alphabet, a range, a site-dependent finite-range Hamiltonian $H$ on $\N^d$ with bounded incidence scale, and constants $c,C,\beta_0>0$ and $L_0$, such that the following holds for every $\beta\ge\beta_0$. There is $t_{\max}(L,\beta)$ with $t_{\max}(L,\beta)\to\infty$ as $L\to\infty$, such that for all $L\ge L_0$ and $e^{C\beta}\le t\le t_{\max}(L,\beta)$,
+\begin{equation}\label{eq:attain}
+ s_L(t)\ \ge\ \frac{c\,(\beta/\log t)^{1/p}}{\bigl[1+\log(1+\log t/\beta)\bigr]^{d+2}} .
+\end{equation}
+For every $t>0$ the limit $s_\infty(t)=\lim_{L\to\infty}s_L(t)$ exists, and it satisfies \eqref{eq:attain} for every $t\ge e^{C\beta}$. For $d=2$ the proof is complete in this paper; for $d\ge3$ the same proof applies with the routed layout constructed in the proof of Theorem~B of \cite{dm26} (Section~6.4, Lemmas~6.5 and~6.6), whose properties are listed in Appendix~\ref{app:modules-layout}.
+\end{mainthm}
+
+The material is chosen once, independently of $\beta$. Each $H_L$ is in the class of Theorem~\ref{thm:A}, with fixed $b,q,J_0$, so for $\beta\ge\beta_0$ the trace entropy of this material lies between two constant multiples of $(\beta/\log t)^{1/(d-1)}$ up to polylogarithms in $\log t/\beta$; the estimates do not determine a common constant. The ceiling is thus attained up to polylogarithmic factors, with very different constants, by one designed site-dependent material, and neither its power of $s$ nor its linear dependence on $\beta$ can be improved in general. Theorem~\ref{thm:B} bounds the unrestricted trace entropy from below; it gives no lower bound for $\seq$ or for the energy-shell-restricted trace. The constants, including $L_0$, are astronomically large: Theorem~\ref{thm:B} is an existence result.
+
+The third result covers dynamics that physicists use besides single-site updates. Kawasaki dynamics acts on occupation variables $\eta\in\{0,1\}^V$: at rate one per nearest-neighbour pair it proposes to exchange the two occupations and accepts with the Metropolis probability. It conserves the number of particles, and on a sector of fixed particle number $M$ it is reversible with respect to the canonical Gibbs law. A synchronous probabilistic cellular automaton updates all sites at once, $K(x,y)=\prod_ik_i(y_i\mid x)$, where $k_i(\cdot\mid x)$ depends on $x$ within distance $R$ of $i$ and has all entries positive. The skeleton $S$ and cells $c$ of volumes $v_c$ at scale $\ell$ are those of Definition~\ref{def:skeleton} below.
+
+\begin{mainthm}[Conserved and synchronous dynamics]\label{thm:C}
+\leavevmode
+\begin{enumerate}[label=(\alph*),thm,beginpenalty=10000]
+\item\emph{Kawasaki cell gap.} Let $d\ge2$, let the interactions have diameter at most $b$ and incidence scale at most $J_0$, and fix any configuration outside a box of maximum side $\ell$. For every $\beta>0$ and every particle number for which the box has more than one configuration, the spectral gap of Kawasaki dynamics in the box is at least
+\begin{equation}\label{eq:K1}
+ g_{\mathrm K}(\ell,\beta)=\exp\bigl(-C_0\beta J_0\ell^{d-1}-C_1[\log(\ell+2)]^2\bigr),\qquad C_0=\frac{d\,2^d(60b+4d+16)}{1-2^{1-d}},
+\end{equation}
+with $C_1$ depending only on $d$.
+\item\emph{Kawasaki ceiling.} On a torus whose sides all exceed $\ell$, with total particle number $M$,
+\begin{equation*}
+ \tr_Me^{-tD_{\mathrm K}}\le2^{|S|}\prod_c\bigl[(v_c+1)+2^{v_c}e^{-tg_{\mathrm K}(\ell,\beta)}\bigr],
+\end{equation*}
+so that $s_{\mathrm K}(t)=n^{-1}\log\tr_Me^{-tD_{\mathrm K}}\le C_{\mathrm K}/\ell$ with $C_{\mathrm K}=2db\log2+2^d\log3$ whenever
+\begin{equation*}
+ \log t\ge C_0\beta J_0\ell^{d-1}+C_1[\log(\ell+2)]^2+d\log\ell.
+\end{equation*}
+Consequently, if $s_{\mathrm K}(t)\ge s>0$ and all sides exceed $2C_{\mathrm K}/s$, then
+\begin{equation*}
+ \log t<C_0\beta J_0\Bigl(\frac{2C_{\mathrm K}}{s}\Bigr)^{d-1}+C_1\Bigl[\log\Bigl(\frac{2C_{\mathrm K}}{s}+2\Bigr)\Bigr]^2+d\log\frac{2C_{\mathrm K}}{s}.
+\end{equation*}
+\item\emph{Synchronous automata.} Suppose the stationary law of $K$ is a finite-range Gibbs law
+\begin{equation*}
+ \pi\propto\exp\Bigl(-\sum_A\Phi_A\Bigr)
+\end{equation*}
+with supports of diameter at most $b$ and incidence scale $J$; $K$ may be site-dependent and need not be reversible. Let $B\ge\max\{b,2R\}$ be an integer,
+\begin{equation*}
+ J'=J+(1+\max_i|B_R(i)|)\max_i\osc(\log k_i),
+\end{equation*}
+and take the skeleton of width $B$. Then for every integer $t\ge1$,
+\begin{gather*}
+ \max\bigl\{\|K^t\|_{\HS}^2,|\tr K^{2t}|\bigr\}\le\tr(K^*K)^t\le q^{2|S|}\prod_c\bigl[1+(q^{v_c}-1)e^{-\eta_\ell t}\bigr],\\
+ \text{where }\eta_\ell=e^{-J'-24BJ'\ell^{d-1}}/(2q\ell^{2d}),
+\end{gather*}
+with norms in $L^2(\pi)$, and $I(X_0;X_t)\le\log\|K^t\|^2_{\HS}$ for a stationary start. Each of these logarithms is at most $(4dB\log q+1)n/\ell$ when $t\eta_\ell\ge2\ell^d\log q$.
+\end{enumerate}
+\end{mainthm}
+
+The coefficient of $\beta$ in \eqref{eq:K1} is linear. In (c), $\log(1/\eta_\ell)=O(J'\ell^{d-1}+\log\ell+1)$ at fixed range and alphabet, and $J'\le C\beta$ for thermal automata whose rows satisfy $k_i\ge q^{-1}e^{-\beta c_0}$ and whose stationary law has $J\le\beta J_0$ (Section~\ref{sec:pca}); in general $J'$ need not be linear in $\beta$. No constant in these bounds grows with the volume.
+
+The last result shows that a kinetic constraint can keep a density of slow modes far beyond the ceiling. The East model on the ring $\Z/n\Z$, $n\ge2$, has occupation variables, $x_i=0$ for a vacancy and $x_i=1$ for a particle, the Hamiltonian $H(x)=\sum_i\one\{x_i=0\}$ (so $q=2$, $b=1$, $J_0=1$), and vacancy density $q_{\mathrm v}=(1+e^\beta)^{-1}$. Site $i$ is resampled from its heat-bath law at rate one, but only when site $i-1$ is vacant. The constraint does not involve $x_i$, so the dynamics is reversible with respect to $\pi$; it violates \eqref{eq:rate} for every $\alpha>0$, because the vacancy-free word cannot move.
+
+\begin{mainthm}[The East model exceeds the one-dimensional ceiling]\label{thm:D}
+Let
+\begin{equation*}
+ b_*=\beta/\log2,\quad k=\lfloor b_*\rfloor-1,\quad L_*=2^k\quad\text{and}\quad t_\beta=\exp(\beta^2/(3\log2)).
+\end{equation*}
+If $b_*\ge64$, the East model satisfies
+\begin{equation}\label{eq:east}
+ \liminf_{n\to\infty}\sBK^{\mathrm{East}}(t_\beta)\ \ge\ \frac{\log(1+e^{-1})}{L_*}\ \ge\ 2\log(1+e^{-1})\,e^{-\beta},
+\end{equation}
+and the same holds for the trace over the active configurations, those with at least one vacancy. Every reversible dynamics of the same Hamiltonian satisfying \eqref{eq:rate} with $\alpha=1$ has instead, by Theorem~\ref{thm:A} with $d=1$,
+\begin{equation}\label{eq:east-ceiling}
+ \sBK(t_\beta)<2\CB\,(2\log2)^{1/2}\,e^{13\beta/2}\,t_\beta^{-1/2},\qquad \CB=2\log2+1,
+\end{equation}
+which is smaller than the right side of \eqref{eq:east} for every $b_*\ge64$. At $b_*=64$, where $\beta=44.361$ and $\log t_\beta=946.38$, the East model has $\log\sBK(t_\beta)\ge-44.829$ in the limit, while \eqref{eq:east-ceiling} gives $\log\sBK(t_\beta)<-183.113$.
+\end{mainthm}
+
+Table~\ref{tab:landscape} summarizes the four theorems and the two examples.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.4\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+Dynamics & Entropy and time & Source\\
+\midrule
+Reversible, rates comparable to the heat bath as in \eqref{eq:rate}: heat~bath, Metropolis & $\log t<13bJ_0\beta(2\CB/s)^{d-1}+O(\log(1/s))$, all volumes; in $d=1$, $t<Ce^{13b\beta J_0}/s^2$ & Theorem~\ref{thm:A}\\
+\addlinespace[3pt]
+\hangindent=1em\hangafter=0 one designed site-dependent material, $d\ge2$, low $T$ & attained up to polylogarithms, very different constants & Theorem~\ref{thm:B}\\
+\addlinespace[3pt]
+\hangindent=1em\hangafter=0 translation-invariant & attainment open & Section~\ref{sec:discussion}\\
+\addlinespace[3pt]
+Kawasaki (conserved particles) & same form, coefficient linear in $\beta$, extra $\log^2$ term & Theorem~\ref{thm:C}(a,b)\\
+\addlinespace[3pt]
+Synchronous automata: positive local product writes, finite-range Gibbs stationary law & trace bound per tick, $\log(1/\eta_\ell)=O(J'\ell^{d-1}+\log\ell+1)$ at fixed range and alphabet; $J'\le C\beta$ under the thermal assumptions of Section~\ref{sec:pca} & Theorem~\ref{thm:C}(c)\\
+\addlinespace[3pt]
+Reversible, uniformly slow rates & no $\alpha$-free ceiling (slow refresh) & Proposition~\ref{prop:refresh}\\
+\addlinespace[3pt]
+Kinetic constraint (East, $d=1$) & above the $d=1$ ceiling with $\alpha=1$ at the super-Arrhenius time $t_\beta$ & Theorem~\ref{thm:D}\\
+\addlinespace[3pt]
+Equilibrium Shannon entropy in place of $\sBK$ & no ceiling (spectators) & Proposition~\ref{prop:spectator}\\
+\bottomrule
+\end{tabular}
+\caption{What is forced, and what lets a dynamics exceed the ceiling. The entropy is the trace entropy $s=\sBK(t)$ unless stated.}
+\label{tab:landscape}
+\end{table}

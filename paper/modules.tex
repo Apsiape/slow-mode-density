@@ -1,0 +1,107 @@
+\section{The modules of Proposition~\texorpdfstring{\ref*{prop:module}}{4.2}}\label{app:modules}
+
+The modules are the register-graph memories of the companion paper \cite[Section~6]{dm26}. This appendix gives their layout in two dimensions, states the layout imported from \cite{dm26} in three and more dimensions, and proves Proposition~\ref{prop:module} with every dependence on $\beta$ explicit. Constants $C,C',c,\dots$ depend only on $d$ and on the fixed couplings and may change from line to line; logarithms are natural.
+
+\subsection{The outer code}
+
+\begin{lemma}[Expanding parity code]\label{lem:code}
+There is $c_{\mathrm e}\in(0,1/8)$ such that for every large even $N$ there is a bipartite multigraph with $N$ variables of degree $6$ and $N/2$ checks of degree $12$ in which every set of $m$ variables, $1\le m\le c_{\mathrm e}N$, has more than $4m$ distinct neighbouring checks. For such a set, more than $2m$ of these checks meet it exactly once. The code $\mathcal C\subset\{0,1\}^N$ of words with even parity at every check, counted with multiplicity, has dimension at least $N/2$ and minimum distance greater than $c_{\mathrm e}N$, and every word at distance $m$ from a codeword, $1\le m\le c_{\mathrm e}N$, violates more than $2m$ checks.
+\end{lemma}
+
+\begin{proof}
+Match the $6N$ variable stubs to the $6N$ check stubs uniformly at random. For a fixed set of $m$ variables, $1\le m\le c_{\mathrm e}N$, and a fixed set of $4m\le N/2$ checks, all $6m$ stubs of the variables land among the $48m$ stubs of the checks with probability at most $(8m/N)^{6m}$, by sampling without replacement. Summing over the $\binom Nm\binom{N/2}{4m}$ choices and using $\binom ab\le(ea/b)^b$ gives at most $(64e^5m/N)^m$. For $c_{\mathrm e}<1/(128e^5)$ the sum over $1\le m\le c_{\mathrm e}N$ tends to zero, by the bound $(64e^5/\sqrt N)^m$ for $m\le\sqrt N$ and $2^{-m}$ beyond, so for large $N$ some matching has the expansion property. If $u_1$ of the more than $4m$ neighbouring checks meet the set once and $u_2$ at least twice, then $u_1+u_2\ge4m+1$ and $u_1+2u_2\le6m$, so $u_1\ge2m+2$. A nonzero word of weight at most $c_{\mathrm e}N$ violates its single-incidence checks, which gives the distance; the dimension is at least $N-N/2$; and the parities of a word at distance $m$ from a codeword are those of their difference, of weight $m$. This is the expander-code mechanism of Sipser and Spielman \cite{ss96}.
+\end{proof}
+
+\subsection{Layout}\label{app:modules-layout}
+
+Each module is a Hamiltonian on spin registers $\sigma\in\{-1,1\}$ and check registers. A check register ranges over the $2^{11}$ assignments $a\in\{-1,1\}^{12}$ with $\prod_ja_j=1$. A \emph{strip} of length $l$ and width $w$ is the rectangle graph $[0,l]\times[0,w-1]$ of spin registers with nearest-neighbour edges; its short sides are $\{0\}\times[0,w-1]$ and $\{l\}\times[0,w-1]$, and its midpoints are $(0,w/2)$ and $(l,w/2)$. The width $w$ is an even integer with $A(1+\log N)\le w\le A(1+\log N)+2$, where $A$ is fixed in Lemma~\ref{lem:wire}. The Hamiltonian is
+\begin{equation*}
+ H^{(N)}=-J_{\mathrm f}\sum_{\{i,j\}\in\mathcal W}\sigma_i\sigma_j-J_{\mathrm c}\sum_{\text{checks }\gamma}\ \sum_{j=1}^{12}a^{(\gamma)}_j\,\sigma_{t_j(\gamma)},
+\end{equation*}
+where the wire bonds $\mathcal W$ are the edges of the strips and, in two dimensions, the rungs below, and $t_1(\gamma),\dots,t_{12}(\gamma)$ are the terminal spins of the check $\gamma$, located at the site of its check register. Every physical site carries the same numbers of spin and check registers; registers that are not used have no interaction.
+
+\emph{Two dimensions.} Here $p=1$ and $N$ is even. The variables own horizontal bands of $w$ rows and the checks own vertical bands of $w$ columns; bands of the same kind are separated by gaps of $w$, all check bands lie between a left and a right margin of width $w$, and all variable bands lie above a bottom margin of width $w$. The \emph{horizontal strip} of a variable $v$ lies in one spin register, $\mathrm H$: it fills the band of $v$ from the left margin to the right margin, so it extends beyond every check band on both sides, and its left midpoint is the reference spin $\rho_v$. For the incidence number $j$ of a check $\gamma$, joined to the variable $v$, the \emph{vertical strip} lies in the spin register $\mathrm V_j$: it fills the band of $\gamma$ from the bottom margin up to the top row of the band of $v$. On the $w\times w$ square where this vertical strip overlaps the horizontal strip of $v$, every site carries a \emph{rung}, a bond between its registers $\mathrm H$ and $\mathrm V_j$. No other crossing carries a bond; in particular the vertical strips of other incidences that pass through the band of $v$ carry no rung there. The bottom midpoints of the twelve vertical strips of $\gamma$ lie at one site, in the registers $\mathrm V_1,\dots,\mathrm V_{12}$; they are the terminals $t_1(\gamma),\dots,t_{12}(\gamma)$, and the check register of $\gamma$ sits at that site. The variable bands are disjoint and so are the check bands, so every site lies in at most one horizontal strip and, for each $j$, in at most one vertical strip of the register $\mathrm V_j$: every site carries the thirteen spin registers $\mathrm H,\mathrm V_1,\dots,\mathrm V_{12}$ and one check register. Strip edges join nearest-neighbour sites of the same strip, and rungs and check couplings are on-site, so the range is one. Different variables have their reference spins in different rows. Every strip has length at least $w$, since a horizontal strip crosses every check band and a vertical strip crosses at least the band of its variable, and at most the side of the square, which~is~$O(Nw)=O(N\log N)$.
+
+\emph{Three and more dimensions (imported).} For $d\ge3$ we use the register graph constructed in the proof of \cite[Theorem~B]{dm26}, in its Section~6.4. There $N=h^p$ with $h$ even; the incidences, padded to a twelve-regular bipartite multigraph and split into twelve perfect matchings, are routed through a mesh \cite[Lemma~6.5]{dm26}; the mesh is dilated by an even factor between $4w$ and $8w$; and each routed incidence is carried by a strip of width $w$ and even length $l\ge w$, every point of which is a spin register of its own, joined only by the edges of its strip. We use the following properties, stated in \cite[Lemma~6.6]{dm26}, its proof and the paragraph after it: every edge of a strip joins sites at distance one; every site carries at most $C_d$ strip registers; the six source midpoints of the strips of a variable lie at one site, which is different for different variables, and are identified into one spin register, its reference spin $\rho_v$; the twelve end midpoints of the strips of a check lie at one site, where they are the terminals $t_1(\gamma),\dots,t_{12}(\gamma)$ and where the check register of $\gamma$ sits; and the layout fits in a cube of side $O_d(hw)$. Every routed path has $O_d(h)$ steps \cite[Lemma~6.5]{dm26}, so every strip has length $O_d(N^{1/p}w)$. There are no rungs.
+
+In both cases the cube has side $W(N)\le C_dN^{1/p}(1+\log N)$, every site carries a bounded number of registers, the range is one, the incidence scale is bounded independently of $N$, and every strip has length $l$ with $w\le l\le N^2$ for large $N$. The \emph{variable component} of $v$, the set of spin registers joined to $\rho_v$ by wire bonds, consists of the strips of $v$ (and, in two dimensions, their rungs), and contains $\rho_v$ and its six terminals; different variable components have disjoint sets of spin registers and share no wire bond.
+
+\subsection{Transmission along a wire}
+
+\begin{lemma}[Crossing a strip]\label{lem:strip}
+There is an absolute constant $C$ such that the following holds. Let $w\ge2$ be even and $l\ge w$, and let every edge of a strip of length $l$ and width $w$ be open independently with probability $1-\xi$, where $0<4\xi\le\frac12$. Let the two targets be the two midpoints, or one midpoint and the opposite short side. Then the probability that no open path in the strip joins the two targets is at most $C\xi+C(l+w)(4\xi)^{w/3-2}$. If $\xi=0$, both targets are joined surely.
+\end{lemma}
+
+\begin{proof}
+Draw the strip in the plane, split the exterior face into one boundary position per boundary edge, and mark the two boundary arcs between the two targets. If the targets are not joined by an open path, then by planar duality the closed edges of the edge boundary of the open cluster of the first target contain a simple dual path that joins the two arcs. Let $j\ge1$ be its number of edges. Up to the unit shift of dual vertices, any position on a long side is at distance at least $w/2-1$ from the opposite arc, so if $j<w/3-2$ the path has no endpoint on a long side; since $l\ge w$, its endpoints then lie on one short side, on the two sides of the height of a target midpoint, hence within distance $j+2$ of that midpoint. When one target is a whole short side, a path of this kind must cut off the midpoint on the other short side. So a dual path with $j<w/3-2$ edges starts at one of at most $C(j+1)$ positions, and an arbitrary one at one of at most $C(l+w)$ positions. From a given start there are at most $4^j$ dual paths with $j$ edges, and a given one is closed with probability $\xi^j$, since its edges are distinct. Summing over $j<w/3-2$ gives at most $C\sum_{j\ge1}(j+1)(4\xi)^j\le C'\xi$, because $4\xi\le\frac12$, and summing over $j\ge w/3-2$ gives at most $2C(l+w)(4\xi)^{w/3-2}$.
+\end{proof}
+
+Let $\nu$ be the Gibbs law of $H^{(N)}$ at inverse temperature $\beta$ with the check couplings removed, restricted to the spin registers. Under $\nu$ different variable components are independent, because they have disjoint sets of spin registers and share no bond, and each is a zero-field ferromagnet whose law is invariant under flipping all its spins. Call a variable \emph{bad} if one of its six terminals differs from $\rho_v$.
+
+\begin{lemma}[Transmission]\label{lem:wire}
+There are $\beta_0>0$, $C_{\mathrm{tr}}$, $A$ and $N_{\mathrm{cut}}$ such that, for $\beta\ge\beta_0$ and $N\ge N_{\mathrm{cut}}$, each variable is bad with $\nu$-probability at most $\delta_\beta\le C_{\mathrm{tr}}e^{-\beta J_{\mathrm f}}$, also conditionally on either value of $\rho_v$, and different variables are bad independently.
+\end{lemma}
+
+\begin{proof}
+\emph{Comparison with percolation.} On one variable component, the Edwards--Sokal coupling represents $\nu$ as the spin marginal of the random-cluster measure with edge parameter $p_{\mathrm e}=1-e^{-2\beta J_{\mathrm f}}$ and cluster weight $2$, whose open clusters carry independent uniform signs \cite[Section~2.3]{gri06}. Given all other edges, an edge is open with probability $p_{\mathrm e}$ if its endpoints are joined by other open edges and $p_{\mathrm e}/(p_{\mathrm e}+2(1-p_{\mathrm e}))=\tanh(\beta J_{\mathrm f})$ otherwise \cite[Section~3.3, Theorem~3.4]{gri06}, so always with probability at least $\tanh(\beta J_{\mathrm f})$. Revealing the edges one at a time, the open edges therefore dominate independent bond percolation with closed probability $\xi=1-\tanh(\beta J_{\mathrm f})$ \cite[Section~3.1]{gri06}; this holds on the whole component, which need not be planar. Registers joined by open paths carry the same sign. Let $E_v$ be the event that $\rho_v$ and its six terminals lie in one open cluster of the component of $v$. This event is increasing in the open edges, and $v$ is not bad on $E_v$. Hence
+\begin{equation*}
+ \nu(v\text{ bad})\ \le\ \P_{\mathrm{RC}}(E_v^c)\ \le\ \P_{\mathrm{perc}}(E_v^c),
+\end{equation*}
+where $\P_{\mathrm{RC}}$ is the random-cluster measure and $\P_{\mathrm{perc}}$ is independent bond percolation with closed probability $\xi$, and it suffices to bound the last probability. We bound it under independent percolation with a \emph{witness}: an event, defined next, on which $E_v$ occurs. In two dimensions the witness contains rungs chosen by a rule from the open strip edges, and it need not itself be increasing, since opening one more strip edge can move a chosen rung to a closed one; this is why the comparison is applied to $E_v$ and not to the witness.
+
+\emph{The witness in two dimensions.} The witness for $v$ is the event that its horizontal strip joins $\rho_v$ to its right short side by an open path in the strip, that each of its six vertical strips joins its bottom midpoint, the terminal, to its top short side by an open path in the strip, and that in each of its six overlap squares one rung, chosen as follows, is open. Let $Q$ be the overlap square of $v$ with the vertical strip of an incidence. The rows of $Q$ are those of the horizontal strip, and the columns of $Q$ lie strictly between $\rho_v$ and the right short side; take the open path along the horizontal strip, its last visit to the left column of $Q$ before its first visit to the right column of $Q$, and the part of the path in between. This part stays in the columns of $Q$, so it is a left-to-right crossing of $Q$. Likewise the columns of $Q$ are those of the vertical strip, its bottom midpoint lies below $Q$, and its top short side is the top row of $Q$, so the open path along the vertical strip contains a bottom-to-top crossing of $Q$. In the common planar coordinates the two crossings share a site of $Q$. Choose such a site by a fixed rule from the open strip edges alone, for instance the first common site of the first open paths in a fixed order. Its rung is not a strip edge, so, conditionally on the open strip edges and on the existence of the paths, each chosen rung is closed with probability $\xi$, and some chosen rung is closed with probability at most $6\xi$. On the witness each chosen rung joins the two crossings, so $\rho_v$ and its six terminals lie in one open cluster: $E_v$ occurs.
+
+\emph{The witness in three and more dimensions.} The witness for $v$ is the event that each of its six strips joins its two midpoints, the reference spin and a terminal, by an open path in the strip. On the witness $\rho_v$ and its six terminals lie in one open cluster, so $E_v$ occurs.
+
+\emph{Temperature.} Here $\xi=2/(e^{2\beta J_{\mathrm f}}+1)\le2e^{-2\beta J_{\mathrm f}}$. Choose $\beta_0$ with $8e^{-\beta_0J_{\mathrm f}}\le1$; for $\beta\ge\beta_0$ this gives
+\begin{equation*}
+ 4\xi\le8e^{-2\beta J_{\mathrm f}}\le e^{-\beta J_{\mathrm f}}\le\tfrac18.
+\end{equation*}
+Choose $A\ge\max\{9,6/(\beta_0J_{\mathrm f})\}$; then \mbox{$w/3-3\ge(2/(\beta_0J_{\mathrm f}))\log N$}, so $\beta J_{\mathrm f}(w/3-3)\ge2\log N$ for $\beta\ge\beta_0$. Every strip has $l+w\le2N^2$ for $N\ge N_{\mathrm{cut}}$, so by Lemma~\ref{lem:strip} the probability that no open path in a given strip joins its two targets is at most
+\begin{equation*}
+ C\xi+2CN^2e^{-\beta J_{\mathrm f}(w/3-2)}\ \le\ 2Ce^{-2\beta J_{\mathrm f}}+2CN^2e^{-\beta J_{\mathrm f}}N^{-2}\ \le\ 4Ce^{-\beta J_{\mathrm f}}.
+\end{equation*}
+A variable has at most seven strips and six chosen rungs, so the probability that its witness is absent is at most $28Ce^{-\beta J_{\mathrm f}}+6\xi\le C_{\mathrm{tr}}e^{-\beta J_{\mathrm f}}$, with $C_{\mathrm{tr}}=28C+12$. Since $E_v$ occurs whenever the witness is present, the probability that $E_v$ fails under independent percolation is at most the same bound, and by the comparison above so is the $\nu$-probability that $v$ is bad. This gives $\delta_\beta\le C_{\mathrm{tr}}e^{-\beta J_{\mathrm f}}$.
+
+Different variable components have disjoint sets of spin registers and are independent under $\nu$, so different variables are bad independently. The bad event is invariant under flipping all spins of the component, which exchanges the two values of $\rho_v$; hence the bound holds conditionally on either value.
+\end{proof}
+
+\subsection{Check weights}
+
+\begin{lemma}[Check register]\label{lem:check}
+Summing a check register over its $2^{11}$ assignments gives its terminals the weight
+\begin{equation*}
+ \sum_{\prod_ja_j=1}\ \prod_{j=1}^{12}e^{\beta J_{\mathrm c}a_j\sigma_j}=\tfrac12\Bigl[(2\cosh\beta J_{\mathrm c})^{12}+\Bigl(\prod_j\sigma_j\Bigr)(2\sinh\beta J_{\mathrm c})^{12}\Bigr].
+\end{equation*}
+Relative to even terminal parity, odd parity has the weight
+\begin{equation*}
+ \lambda_\beta=\frac{1-\tanh^{12}\beta J_{\mathrm c}}{1+\tanh^{12}\beta J_{\mathrm c}}\le24e^{-2\beta J_{\mathrm c}}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Insert $\frac12(1+\prod_ja_j)$ into the unrestricted sum over $a\in\{-1,1\}^{12}$, which factorizes. For the bound, $\tanh x\ge1-2e^{-2x}$, so $\tanh^{12}x\ge1-24e^{-2x}$ by Bernoulli's inequality when $2e^{-2x}\le1$, and the bound is trivial otherwise; the denominator is at least $1$.
+\end{proof}
+
+\subsection{The shell estimate}
+
+For $z\in\mathcal C$ let $H_z$ be the event that the reference word $(\rho_v)_v$, read as a word in $\{0,1\}^N$, equals $z$, and $G_z$ the event that it is at Hamming distance exactly $u=\lfloor c_{\mathrm e}N/4\rfloor$ from $z$. For $N\ge4/c_{\mathrm e}$ we have $1\le u\le c_{\mathrm e}N$ and $u\ge c_{\mathrm e}N/8$. Let $\mu$ be the Gibbs law of $H^{(N)}$.
+
+\begin{lemma}[Shell]\label{lem:shell}
+There are $a>0$, $\beta_0$ and $N_{\mathrm{cut}}$ such that for $\beta\ge\beta_0$, $N\ge N_{\mathrm{cut}}$ and every $z\in\mathcal C$,
+\begin{equation*}
+ \frac{\mu(G_z)}{\mu(H_z)}\ \le\ \frac{\lambda_\beta^u+2^N\delta_\beta^{u/6}}{2^{-N}(1-\delta_\beta)^N}\ \le\ e^{-a\beta N}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:check}, after summing out the check registers, the law of the spins is proportional to $\nu(\sigma)\lambda_\beta^{o(\sigma)}$, where $o(\sigma)$ is the number of checks whose terminal parity is odd; the common normalization cancels in the ratio. On $H_z$ with no variable bad, every terminal parity equals the parity of the codeword $z$ at that check, which is even; the reference signs are independent and uniform under $\nu$, and the variables are bad independently given them, each with probability at most $\delta_\beta$ (Lemma~\ref{lem:wire}), so the unnormalized mass of $H_z$ is at least $2^{-N}(1-\delta_\beta)^N$. On $G_z$, Lemma~\ref{lem:code} with $m=u$ gives more than $2u$ checks with odd reference parity; fewer than $u/6$ bad variables change the terminal parity of fewer than $u$ checks, since each has six terminals, so more than $u$ terminal parities are odd. Hence the unnormalized mass of $G_z$ is at most $\lambda_\beta^u$ plus the probability that at least $u/6$ variables are bad, which is at most $2^N\delta_\beta^{u/6}$ by a union bound over sets of $\lceil u/6\rceil$ variables. For the last inequality, take $\beta_0$ so large that $24e^{-2\beta_0J_{\mathrm c}}\le1$ and $\delta_\beta\le\frac12$; then the denominator is at least $4^{-N}$, and by $u\ge c_{\mathrm e}N/8$ and Lemmas~\ref{lem:wire} and~\ref{lem:check} the logarithm of each term of the numerator is at most $-a'\beta N+C'N$ with $a'=(c_{\mathrm e}/8)\min\{2J_{\mathrm c},J_{\mathrm f}/6\}$. Increasing $\beta_0$ gives the claim with $a=a'/2$.
+\end{proof}
+
+\subsection{Proof of Proposition~\texorpdfstring{\ref*{prop:module}}{4.2}}
+
+For $z\in\mathcal C$ let $A_z$ be the set of configurations whose reference word is at distance less than $u$ from $z$. There are $|\mathcal C|\ge2^{N/2}$ such sets; they are disjoint because codewords are more than $c_{\mathrm e}N\ge4u$ apart, and $\mu(A_z)\ge\mu(H_z)>0$. The heat bath resamples one physical site at a time, all registers of the site together, and different variables have their reference spins at different sites, so each jump changes the reference word in at most one letter, and every jump out of $A_z$ starts at distance $u-1$ and lands in $G_z$. By reversibility,
+\begin{equation*}
+ Q(A_z,A_z^c)=\sum_{y\in G_z}\ \sum_{x\in A_z}\mu(y)r(y,x)\ \le\ W(N)^d\mu(G_z),
+\end{equation*}
+since the total jump rate out of any configuration is at most the number of sites. By Lemma~\ref{lem:shell}, $Q(A_z,A_z^c)/\mu(A_z)\le W(N)^de^{-a\beta N}$. This bounds the stationary average rate of escape from $A_z$; configurations of $A_z$ next to $G_z$ may escape fast, but they carry little mass. Lemma~\ref{lem:basin} gives at least $2^{N/2}$ eigenvalues in $[0,2W(N)^de^{-a\beta N}]$. For $N\ge N_{\mathrm{cut}}$, after enlarging $N_{\mathrm{cut}}$ to at least $8$, we have $2W(N)^d\le e^{a\beta_0N/2}$, so these eigenvalues are at most $e^{-\kappa\beta N}$ with $\kappa=a/2$. For $t\le e^{\kappa\beta N}$ each contributes at least $e^{-1}$ to the trace, and $\log(2^{N/2}/e)\ge\frac14N\log2$ for $N\ge8$. \qed

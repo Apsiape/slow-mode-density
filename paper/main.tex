@@ -1,0 +1,98 @@
+\pdfoutput=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype,array,booktabs,enumitem,xcolor}
+\usepackage{cite}
+\renewcommand{\citemid}{,\nobreakspace}
+\renewcommand{\citepunct}{,\penalty500\ }
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathreplacing}
+\usepackage[font=small,labelfont=bf,margin=1.5em,singlelinecheck=false]{caption}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,hypertexnames=false,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sBK}{s_{\mathrm{BK}}}
+\newcommand{\seq}{s_{\mathrm{eq}}}
+\newcommand{\DHB}{D_{\mathrm{HB}}}
+\newcommand{\CB}{C_{\mathrm B}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+% Companion DOI: the concept DOI of the companion paper "How much can local noisy matter remember?"
+% (Zenodo concept record 25026521, reserved 9 Dec 2026; same length as the placeholder, so the layout does not change).
+\newcommand{\companiondoi}{10.5281/zenodo.25026521}
+\numberwithin{equation}{section}
+\setlist{nosep,leftmargin=1.7em}
+\SetEnumitemKey{thm}{leftmargin=2.1em,labelwidth=1.65em,labelsep=.45em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\newif\if@tocunnumbered
+\newcommand*\tocunnumbered{\global\@tocunnumberedtrue}
+\renewcommand*\l@section[2]{\addvspace{.15em}\@dottedtocline{1}{0pt}{2.4em}{\if@tocunnumbered\hspace*{2.4em}\fi\bfseries #1}{\bfseries #2}\global\@tocunnumberedfalse}
+\makeatother
+\setlength{\emergencystretch}{2em}
+% Used inside a group for a few math-dense paragraphs: try hyphenation at once and let the spaces around
+% relations and operators stretch less, so that the word spaces take the stretch.
+\newcommand{\firmlines}{\pretolerance=-1 \thickmuskip=5mu plus 1mu\relax\medmuskip=4mu plus 1mu minus 1mu\relax}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\hypersetup{pdftitle={How long can local thermal matter keep a density of slow modes?},pdfauthor={Seth Douglas and Nidhal Mghirbi},pdfkeywords={slow modes, heat trace, Adam\textendash Gibbs relation, glass transition, East model}}
+\title{\vspace{-2.1cm}\LARGE How long can local thermal matter keep\\a density of slow modes?\\[.3em]\small A one-sided inequality with the Adam--Gibbs form in two dimensions}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\vspace{-0.25cm}December 2026}
+\begin{document}
+\maketitle
+\vspace{-0.3cm}
+\begin{abstract}
+\relpenalty=10000 \binoppenalty=10000 % no line break inside an inline formula of the abstract
+\looseness=-1 % keeps the abstract at 21 lines, so that the contents stay on page 1
+\input{abstract-text}
+\end{abstract}
+\smallskip
+{\small\setlength{\leftskip}{\leftmargini}\setlength{\rightskip}{\leftmargini}
+\noindent The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim (see ``How this work was done''). Archive and programs: \href{https://doi.org/10.5281/zenodo.25028106}{doi:10.5281/zenodo.25028106}. Theorems~A--D were first deposited there on \mbox{9~December 2026}.\par
+\smallskip
+\setbox0=\hbox{\textit{2020 MSC}\quad}%
+\noindent\hangindent=\wd0\hangafter=1\hbox to\wd0{\textit{Keywords}\hfil}slow modes, heat trace, Adam--Gibbs relation, glass transition, East model\par
+\noindent\hbox to\wd0{\textit{2020 MSC}\hfil}82C20, 60J27, 60K35, 82D30\par}
+\smallskip
+{\small\hypersetup{linkcolor=black}\tableofcontents}
+\input{introduction}
+\input{statements}
+\input{proofa}
+\input{attain}
+\input{conserved}
+\input{east}
+\input{discussion}
+\appendix
+\input{programs}
+\input{modules}
+\input{kawasaki}
+\input{references}
+\end{document}

@@ -1,0 +1,254 @@
+\section{Proof of Theorem~\texorpdfstring{\ref*{thm:A}}{A}}\label{sec:proofA}
+
+Throughout this section the hypotheses of Theorem~\ref{thm:A} hold. All spaces are finite-dimensional, and $\pi(x)>0$ for every $x$ because $\beta<\infty$.
+
+\subsection{Rates and the conditional floor}
+
+\begin{lemma}[Metropolis]\label{lem:metropolis}
+Metropolis dynamics satisfies \eqref{eq:rate} with $\alpha=1/(q-1)$.
+\end{lemma}
+
+\begin{proof}
+Let $x'$ differ from $x$ only at site $i$, and write $\pi_{-i}(x_{-i})=\pi(X_{V\setminus\{i\}}=x_{V\setminus\{i\}})$. The heat-bath rate from $x$ to $x'$ is $\pi(x')/\pi_{-i}(x_{-i})$, so the heat-bath edge weight satisfies
+\begin{equation*}
+ \pi(x)\,r_{\mathrm{HB}}(x,x')=\frac{\pi(x)\pi(x')}{\pi_{-i}(x_{-i})}\le\min\{\pi(x),\pi(x')\}=(q-1)\,\pi(x)\,r_{\mathrm{Met}}(x,x'),
+\end{equation*}
+because $\pi_{-i}(x_{-i})\ge\max\{\pi(x),\pi(x')\}$ and the Metropolis rate is $(q-1)^{-1}\min\{1,\pi(x')/\pi(x)\}$. Both Dirichlet forms are $\frac12\sum_{x,x'}\pi(x)r(x,x')|f(x)-f(x')|^2$, so
+\begin{equation*}
+ \langle f,\DHB f\rangle_\pi\le(q-1)\langle f,D_{\mathrm{Met}}f\rangle_\pi.\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{lemma}[Conditional floor]\label{lem:floor}
+For every site $i$, letter $a$ and configuration $x$,
+\begin{equation}\label{eq:floor}
+ \pi\bigl(X_i=a\bigm|X_{V\setminus\{i\}}=x_{V\setminus\{i\}}\bigr)\ \ge\ \delta:=q^{-1}e^{-\beta J_0}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Changing the letter at $i$ changes only the terms $h_A$ with $A\ni i$, so it changes $H$ by at most $J_0$. Each of the $q$ candidate letters therefore has conditional weight at least $e^{-\beta J_0}$ times the largest one.
+\end{proof}
+
+\subsection{The skeleton and the cells}\label{sec:cells}
+
+\begin{definition}[Skeleton and cells]\label{def:skeleton}
+Fix integers $\ell\ge1$ and $b\ge1$. Leave every axis with $L_j\le\ell$ uncut. Cut every axis with $L_j>\ell$ into $\lceil L_j/\ell\rceil$ nonempty consecutive intervals of length at most $\ell$, and mark the leading $b$ positions of each interval, or all of its positions if it has at most $b$. The \emph{skeleton} $S=S_\ell$ is the set of sites having a marked coordinate. The connected components of $V\setminus S$ in the product sense, that is, the sets of sites whose coordinates lie in the same surviving part of an interval on every cut axis, are the \emph{cells}; $v_c$ denotes the number of sites of the cell $c$.
+\end{definition}
+
+\begin{lemma}[Cells]\label{lem:skeleton}
+\leavevmode
+\begin{enumerate}[label=(\alph*),thm]
+\item $|S|\le2dbn/\ell$.
+\item Every cell is a product of sets of consecutive positions, each of size at most $\ell$, so $v_c\le\ell^d$.
+\item Two sites in different cells are at distance greater than $b$; hence every support $A$ meets at most one cell.
+\item Given $X_S=\sigma$, the cells are independent: $\pi(\,\cdot\mid X_S=\sigma)=\bigotimes_c\pi_{c,\sigma}$ for laws $\pi_{c,\sigma}$ on $[q]^c$, and $\pi_{c,\sigma}$ is also the law of $X_c$ given $X_{V\setminus c}$ whenever $X_S=\sigma$.
+\item If every $L_j>\ell$, there are at most $2^dn/\ell^d$ cells.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) On a cut axis the marked positions number at most $b\lceil L_j/\ell\rceil\le b(L_j/\ell+1)\le2bL_j/\ell$, a fraction at most $2b/\ell$; a union bound over the at most $d$ cut axes gives (a). (b) is immediate. (c) Two different cells differ in the surviving interval on some cut axis $j$. Going around the cycle from one surviving part to the other, in the increasing direction one enters the destination interval through its $b$ leading positions, and in the decreasing direction one leaves the starting interval through its own $b$ leading positions. These positions are all marked, so both arcs between the two coordinates have length at least $b+1$, and the periodic $\ell^\infty$ distance exceeds $b$. (d) Fix $X_S=\sigma$. By (c), each term $h_A$ is then either constant or a function of the coordinates of a single cell, so $e^{-\beta H}$ factors over the cells. The same factorization shows that, conditionally on everything outside $c$, the law of $X_c$ depends only on $\sigma$ and equals $\pi_{c,\sigma}$. (e)~Each cut axis has $\lceil L_j/\ell\rceil\le2L_j/\ell$ intervals.
+\end{proof}
+
+A band thinner than the interaction range does not separate the cells: on a ring, a term coupling the two neighbours of a single marked site makes them conditionally dependent. The count in Lemma~\ref{lem:skeleton}(e) fails on thin tori: on a $2\times m\ell$ torus with $b=1$, $m\ge2$ and $\ell>8$, cutting the long axis gives $m$ cells, more than $2^dn/\ell^d=8m/\ell$. The proof below therefore counts cells by their volume.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.27cm,y=0.27cm]
+\fill[black!30] (0,0) rectangle (17,17);
+\foreach \a in {1,9}{\foreach \c in {1,9}{\fill[white] (\a,\c) rectangle (\a+7,\c+7);}}
+\draw[black!70] (0,0) rectangle (17,17);
+\foreach \a in {1,9}{\foreach \c in {1,9}{\draw[black!70] (\a,\c) rectangle (\a+7,\c+7);}}
+\draw[decorate,decoration={brace,amplitude=4pt}] (0,17.6) -- (8,17.6) node[midway,above=4pt] {\small $\ell$};
+\draw[decorate,decoration={brace,amplitude=3pt}] (-0.6,8) -- (-0.6,9) node[midway,left=3pt] {\small $b$};
+\foreach \a in {1,9}{\foreach \c in {1,9}{\node at (\a+3.5,\c+3.5) {\small cell};}}
+\draw[->] (20.2,8.5) -- (16.6,8.5);
+\node[right] at (20.2,8.5) {\small skeleton $S$};
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}[x=0.52cm,y=0.52cm]
+\fill[black!12] (0,0) rectangle (3,7);
+\fill[black!12] (3,0) rectangle (4,3);
+\fill[pattern=north east lines,pattern color=black!55] (2,0) rectangle (5,7);
+\draw[black!70] (0,0) rectangle (7,7);
+\foreach \i in {1,...,6}{\draw[black!25] (\i,0) -- (\i,7); \draw[black!25] (0,\i) -- (7,\i);}
+\draw[very thick] (3,0) -- (3,7);
+\draw[very thick] (4,0) -- (4,7);
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (2,-0.5) -- (5,-0.5) node[midway,below=5pt] {\small front band, $2b+1$ slices};
+\draw[decorate,decoration={brace,amplitude=4pt}] (0,7.5) -- (3,7.5) node[midway,above=5pt] {\small swept};
+\draw[->] (6.1,8.6) -- (3.65,7.25);
+\node[right] at (6.1,8.6) {\small current slice};
+\end{tikzpicture}
+\caption{Left: the skeleton (grey bands of width $b$, one every $\ell$ sites) and the cells (white). Given the skeleton, the cells are conditionally independent under the Gibbs law; the dynamics need not move them independently. Right: one cell is swept slice by slice. Interactions that cross the swept part (light grey, including the sites of the current slice already updated) and the rest meet the hatched band around the current slice (thick lines), or, on an uncut axis, the band around the starting slice. These are at most $6b\ell^{d-1}$ sites, a surface, which is why the bound on the barrier grows like $\ell^{d-1}$ and not like the volume~$\ell^d$.}
+\label{fig:skeleton}
+\end{figure}
+
+\subsection{The frozen-cell Poincar\'e inequality}
+
+Fix a cell $c$ and a word $\omega$ on $V\setminus c$, and let $\nu=\pi(X_c\in\cdot\mid X_{V\setminus c}=\omega)$. For $z\in[q]^c$ and $i\in c$, let $\Var_if(z)$ be the variance of $f$ when the letter at $i$ is resampled from $\nu(\,\cdot\mid z_{c\setminus\{i\}})$, which is the single-site conditional of $\pi$ given $(z_{c\setminus\{i\}},\omega)$.
+
+\begin{lemma}[Frozen cell]\label{lem:cell}
+For every $f:[q]^c\to\R$,
+\begin{equation}\label{eq:cell}
+ \Var_\nu f\ \le\ v_c\,\delta^{-1}e^{12b\beta J_0\ell^{d-1}}\sum_{i\in c}\E_\nu\Var_if .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $c=I_1\times\dots\times I_d$, where $I_1$ consists of the positions $p_0,p_0+1,\dots,p_0+w-1$ of the first axis, taken cyclically and starting at the leading position of the surviving interval (or at $0$ if the axis is uncut). Call $\{x\in c:x_1=p_0+r\}$ the slice $r$. Order the sites of $c$ slice by slice (Figure~\ref{fig:skeleton}, right), $r=0,1,\dots,w-1$, in a fixed order within each slice, and let $U_m$ be the set of the leading $m$ sites in this order.
+
+\emph{Crossing terms.} Let $0<m<v_c$, and let $r$ be the slice of the $(m+1)$-st site. Suppose a support $A$ contains $u\in U_m$ in slice $a$ and $u'\in c\setminus U_m$ in slice $a'$, so $a\le r\le a'$. If $a=a'=r$, then $u$ lies in slice $r$. Otherwise $a<a'$, and the first coordinates of $u$ and $u'$ are at cyclic distance at most $b$. If the arc from $p_0+a$ forward to $p_0+a'$ has length at most $b$, then $r-a\le a'-a\le b$. If instead the complementary arc has length at most $b$, it passes from $p_0+a'$ around to $p_0$ and on to $p_0+a$, so $a\le b$. In every case $A$ contains a site of $c$ within axial distance $b$ of slice $r$ or of slice $0$. There are at most $2(2b+1)$ such slices, each with at most $\ell^{d-1}$ sites by Lemma~\ref{lem:skeleton}(b), hence at most $6b\ell^{d-1}$ such sites. Fixing the exterior word can only reduce oscillations, so the conditional terms that meet both $U_m$ and $c\setminus U_m$ have total oscillation
+\begin{equation}\label{eq:crossing}
+ \sum_{A\ \text{crossing}}\osc(h_A)\ \le\ 6bJ_0\ell^{d-1}.
+\end{equation}
+
+\emph{Splice.} For $x,y\in[q]^c$ and $U=U_m$ put
+\begin{equation*}
+ z=(y_U,x_{c\setminus U})\quad\text{and}\quad w=(x_U,y_{c\setminus U}).
+\end{equation*}
+In $\log[\nu(x)\nu(y)/(\nu(z)\nu(w))]$ the normalizations cancel, and so does every term lying on one side of the cut; each crossing term contributes at most twice its oscillation. By \eqref{eq:crossing},
+\begin{equation}\label{eq:splice}
+ \nu(x)\nu(y)\ \le\ e^{12b\beta J_0\ell^{d-1}}\,\nu(z)\nu(w).
+\end{equation}
+
+\emph{Canonical paths.} For $x,y\in[q]^c$ let $\gamma_{xy}$ go from $x$ to $y$ by replacing the letters of $x$ by those of $y$ in the sweep order, skipping sites where they agree. It has at most $v_c$ steps, each changing one site. If a step $e=(z,z')$ changes site $i$, then $z=(y_U,x_{c\setminus U})$ with $U$ the set of sites preceding $i$, and the pair $(x,y)$ is determined by $e$ and by $w=(x_U,y_{c\setminus U})$. By \eqref{eq:splice}, the load of $e$ is
+\begin{equation*}
+ \sum_{(x,y):\,e\in\gamma_{xy}}\nu(x)\nu(y)|\gamma_{xy}|\ \le\ v_c\,e^{12b\beta J_0\ell^{d-1}}\nu(z)\sum_w\nu(w)=v_c\,e^{12b\beta J_0\ell^{d-1}}\nu(z).
+\end{equation*}
+The heat-bath weight of $e$ is
+\begin{equation*}
+ Q(e)=\nu(z)\nu(z'_i\mid z_{c\setminus\{i\}})\ge\delta\,\nu(z)
+\end{equation*}
+by Lemma~\ref{lem:floor}, and
+\begin{equation*}
+ \sum_{e\text{ at }i}Q(e)|\nabla_ef|^2=2\E_\nu\Var_if,
+\end{equation*}
+\begingroup\firmlines\medmuskip=4mu plus 1mu\relax where $\nabla_ef=f(z')-f(z)$ and the sum runs over the oriented steps changing site $i$. Telescoping along the paths and the Cauchy--Schwarz inequality give
+\begin{align*}
+ \Var_\nu f&=\frac12\sum_{x,y}\nu(x)\nu(y)|f(x)-f(y)|^2\le\frac12\sum_e|\nabla_ef|^2\sum_{(x,y):\,e\in\gamma_{xy}}\nu(x)\nu(y)|\gamma_{xy}|\\
+ &\le\frac{v_c\,e^{12b\beta J_0\ell^{d-1}}}{2\delta}\sum_eQ(e)|\nabla_ef|^2,
+\end{align*}\endgroup
+which is \eqref{eq:cell}.
+\end{proof}
+
+The proof uses only the conditional floor and the oscillation of the frozen cell; it needs no mixing property of the law of the exterior. A lower bound on the gap of a box with arbitrary frozen boundary by an exponential of minus a surface term is classical for finite-range spin systems \cite[Section~3.7, Theorem~3.8]{mart99}; we give the canonical-path proof to make the constant explicit and linear in $\beta$.
+
+\subsection{Commuting cell projections}
+
+Let $P_c=\E_\pi[\,\cdot\mid X_{V\setminus c}]$, an orthogonal projection on $L^2(\pi)$, and
+\begin{equation}\label{eq:mu}
+ N=\sum_c(I-P_c),\qquad \mu_\ell=\alpha\,\delta\,\ell^{-d}e^{-12b\beta J_0\ell^{d-1}}=\frac{\alpha}{q\,\ell^d}\,e^{-\beta J_0(1+12b\ell^{d-1})}.
+\end{equation}
+
+\begin{lemma}[Form comparison]\label{lem:form}
+$D\succeq\mu_\ell N$.
+\end{lemma}
+
+\begin{proof}
+Since $G_i$ and $P_c$ are orthogonal projections, $\langle f,(I-G_i)f\rangle_\pi=\E_\pi\Var(f\mid X_{V\setminus\{i\}})$ and $\langle f,(I-P_c)f\rangle_\pi=\E_\pi\Var(f\mid X_{V\setminus c})$. For $i\in c$, the conditional expectation of $\Var(f\mid X_{V\setminus\{i\}})$ given $X_{V\setminus c}=\omega$ is $\E_\nu\Var_if$ in the notation of Lemma~\ref{lem:cell}. Applying \eqref{eq:cell} for every $\omega$ and averaging,
+\begin{equation*}
+ \langle f,(I-P_c)f\rangle_\pi\le v_c\delta^{-1}e^{12b\beta J_0\ell^{d-1}}\sum_{i\in c}\langle f,(I-G_i)f\rangle_\pi .
+\end{equation*}
+Drop the nonnegative terms of $\DHB$ at skeleton sites, sum over the disjoint cells, use $v_c\le\ell^d$, and apply \eqref{eq:rate}.
+\end{proof}
+
+The same argument gives $D\succeq\sum_c\alpha g_c(I-P_c)$, where $g_c$ is the least spectral gap of the heat bath of the cell $c$ over all frozen exterior words. For a dynamics built from single-site moves one may use instead the frozen-cell gaps of $D$ itself. These exact constants enter the theory; the program of Appendix~\ref{app:programs} estimates them numerically on small tori.
+
+\begin{lemma}[Spectrum of $N$]\label{lem:spectrum}
+The projections $P_c$ commute. For every set $E$ of cells, the joint eigenspace on which $P_c=0$ for $c\in E$ and $P_c=I$ for $c\notin E$ has dimension $q^{|S|}\prod_{c\in E}(q^{v_c}-1)$, and $N$ acts on it as $|E|$. In particular, for $u\ge0$,
+\begin{equation}\label{eq:trN}
+ \tr e^{-uN}=q^{|S|}\prod_c\bigl(1+(q^{v_c}-1)e^{-u}\bigr),
+\end{equation}
+and the kernel of $N$ consists of the functions of $X_S$.
+\end{lemma}
+
+\begin{proof}
+Every skeleton word $\sigma$ has positive probability, so $L^2(\pi)$ is the orthogonal direct sum over $\sigma$ of $L^2(\pi(\,\cdot\mid X_S=\sigma))$, and by Lemma~\ref{lem:skeleton}(d) each summand is the tensor product $\bigotimes_cL^2(\pi_{c,\sigma})$ of spaces of dimension $q^{v_c}$. On this summand $P_c$ integrates the coordinates of $c$ against $\pi_{c,\sigma}$, so it acts as the projection onto the constants in the factor $c$, tensored with the identity on the other factors. Such projections on different factors commute. The joint eigenspace for $E$ is the sum over $\sigma$ of the tensor products of the mean-zero functions (dimension $q^{v_c}-1$) on the cells of $E$ and the constants (dimension $1$) on the others.
+\end{proof}
+
+\begin{lemma}[Trace bound]\label{lem:trace}
+For every $t\ge0$,
+\begin{equation}\label{eq:trace}
+ \log\tr e^{-tD}\ \le\ |S|\log q+\sum_c\log\bigl(1+(q^{v_c}-1)e^{-t\mu_\ell}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+List the eigenvalues of $D$ and of $N$ in increasing order with multiplicity. The $j$-th eigenvalue of a self-adjoint operator is the minimum, over $j$-dimensional subspaces, of the largest Rayleigh quotient on the subspace, so Lemma~\ref{lem:form} gives $\lambda_j(D)\ge\mu_\ell\lambda_j(N)$ for every $j$. Since $x\mapsto e^{-tx}$ is decreasing, $\tr e^{-tD}\le\tr e^{-t\mu_\ell N}$, and \eqref{eq:trN} gives \eqref{eq:trace}.
+\end{proof}
+
+This step needs neither commutation of $D$ with $N$ nor an operator inequality between their exponentials; the cells need not be dynamically independent. Since $\lambda_j(N)\ge1$ for $j>q^{|S|}$, at most $q^{|S|}$ eigenvalues of $D$ lie below $\mu_\ell$. The kernel of $N$ consists of the functions of the skeleton, but the corresponding slow eigenvectors of $D$ need not be such functions.
+
+\subsection{The equilibrium information}
+
+\begin{lemma}[Equilibrium information]\label{lem:info}
+For a stationary start $X_0\sim\pi$,
+\begin{equation}\label{eq:info}
+ I(X_0;X_t)\ \le\ \log\sum_{x,y}\frac{\pi(x)K_t(x,y)^2}{\pi(y)}=\log\|K_t\|^2_{\HS}=\log\tr e^{-2tD}.
+\end{equation}
+In particular $\seq(t)\le\sBK(2t)$.
+\end{lemma}
+
+\begin{proof}
+Both marginals of $(X_0,X_t)$ are $\pi$, and $I(X_0;X_t)=\E\log[K_t(X_0,X_t)/\pi(X_t)]$. Jensen's inequality for the logarithm under the joint law gives the first inequality; pairs of zero probability contribute nothing. In the orthonormal basis $\one_x/\sqrt{\pi(x)}$ of $L^2(\pi)$, the operator $K_t$ has entries $\sqrt{\pi(x)}K_t(x,y)/\sqrt{\pi(y)}$, so the sum is the squared Hilbert--Schmidt norm. By reversibility $K_t$ is self-adjoint, and $\tr K_t^*K_t=\tr K_{2t}$.
+\end{proof}
+
+The first inequality in \eqref{eq:info} uses only stationarity. In the same orthonormal basis the trace of $K_t$ is $\sum_xK_t(x,x)$, which is why an energy-shell restriction can only decrease it.
+
+\subsection{Counting by volume}
+
+\begin{lemma}[Volume-weighted bound]\label{lem:volume}
+For every integer $\ell\ge1$ and every $t\ge0$,
+\begin{equation}\label{eq:volume}
+ \sBK(t)\ \le\ \frac{|S|}{n}\log q+\frac{n-|S|}{n\,\ell^d}\bigl(q^{\ell^d}-1\bigr)e^{-t\mu_\ell}.
+\end{equation}
+Consequently $\sBK(t)\le\CB/\ell$ whenever
+\begin{equation}\label{eq:FB}
+ t\ \ge\ F_{\mathrm B}(\ell):=\frac{q\log q}{\alpha}\,\ell^{2d}\,e^{\beta J_0(1+12b\ell^{d-1})}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $v\mapsto q^v-1$ is convex and vanishes at $v=0$, so $q^v-1\le(v/M)(q^M-1)$ for $0\le v\le M$. Apply this with $M=\ell^d\ge v_c$ in \eqref{eq:trace}, use $\log(1+x)\le x$, and use $\sum_cv_c=n-|S|$; this gives \eqref{eq:volume}. If $t\mu_\ell\ge\ell^d\log q$, which by \eqref{eq:mu} is \eqref{eq:FB}, the second term of \eqref{eq:volume} is at most $\ell^{-d}\le\ell^{-1}$, and by Lemma~\ref{lem:skeleton}(a) the first is at most $2db\log q/\ell$.
+\end{proof}
+
+The bound holds on every rectangular torus, including thin ones and scales $\ell$ that exceed some or all side lengths; no count of the cells is used.
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref*{thm:A}}{A}}
+
+Let $t>0$ and $0<s\le\sBK(t)$. Since $\sBK(t)\le\log q<\CB$, the integer $\ell=\lfloor\CB/s\rfloor+1$ satisfies $\CB/\ell<s$ and $\ell\le\CB/s+1<2\CB/s$. If $t\ge F_{\mathrm B}(\ell)$, Lemma~\ref{lem:volume} would give $\sBK(t)\le\CB/\ell<s$, a contradiction. Hence $t<F_{\mathrm B}(\ell)\le F_{\mathrm B}(2\CB/s)$, where $F_{\mathrm B}$ is extended to real arguments by the same formula and is increasing. Taking logarithms,
+\begin{equation*}
+ \log t<12bJ_0\beta\Bigl(\frac{2\CB}{s}\Bigr)^{d-1}+\beta J_0+2d\log\frac{2\CB}{s}+\log\frac{q\log q}{\alpha},
+\end{equation*}
+the first line of \eqref{eq:ceiling}. Since $b\ge1$ and $2\CB/s\ge1$, $\beta J_0\le bJ_0\beta(2\CB/s)^{d-1}$, which gives the second line. If $0<s\le\seq(t)$, then $s\le\sBK(2t)$ by Lemma~\ref{lem:info}, and the same argument applies at time $2t$. No step depends on the side lengths beyond Lemma~\ref{lem:skeleton}(a) and~(b). \qed
+
+\begin{remark}\label{rem:gap}
+The spectral gap alone gives much less. With $\tau=1/\lambda_2(D)$, one constant mode and the bound $\lambda_j\ge1/\tau$ for the other modes give $1+e^{-t/\tau}\le\tr e^{-tD}\le1+(q^n-1)e^{-t/\tau}$; the resulting upper bound on $\sBK(t)$ falls to $(\log2)/n$ at $t=n\tau\log q$, a threshold that grows with the volume. Theorem~\ref{thm:A} controls the entropy at times independent of the volume, without knowing the gap or the number of competing phases. The gap itself can depend on the volume, but in this class only through a surface term and a polynomial factor. Take $\ell$ equal to the longest side $L_{\max}$ of the torus: every axis is uncut, the skeleton is empty, and the whole torus is one cell, for which $N=I-P_V$ with $P_V$ the projection onto the constants. Lemma~\ref{lem:form} and the min--max principle give $\lambda_2(D)\ge\mu_\ell$, that is,
+\begin{equation*}
+ \log\tau\ \le\ \log\frac{qL_{\max}^d}{\alpha}+\beta J_0\bigl(1+12bL_{\max}^{d-1}\bigr).
+\end{equation*}
+So at fixed parameters $\tau\le(q/\alpha)L_{\max}^d\exp\{\beta J_0(1+12bL_{\max}^{d-1})\}$. In $d\ge2$ this is at most exponential in $L_{\max}^{d-1}$; in $d=1$ the displayed estimate is polynomial in $L_{\max}$. In the ordered phase of the two-dimensional Ising model with free boundary the relaxation time does grow exponentially in the side length \cite[Sections~6.4 and~6.5]{mart99}.
+\end{remark}
+
+\subsection{Proofs of the corollaries and the examples}
+
+\begin{proof}[Proof of Corollary~\ref{cor:forms}]
+For $d=2$, $13bJ_0\beta\cdot2\CB/s=26bJ_0\CB/(Ts)$ and $2d=4$. For $d=1$ the first line of \eqref{eq:ceiling} gives
+\begin{equation*}
+ \log t<(12b+1)\beta J_0+2\log(2\CB/s)+\log(q\log q/\alpha),
+\end{equation*}
+and $(12b+1)\beta J_0\le13b\beta J_0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:kauzmann}]
+Given $\eps>0$, take an integer $\ell\ge\CB/\eps$ and let $t_\eps$ be $F_{\mathrm B}(\ell)$ evaluated at $\beta=\beta_1$ and $\alpha=\alpha_0$. Since $F_{\mathrm B}$ increases with $\beta$ and decreases with $\alpha$, Lemma~\ref{lem:volume} gives $\sBK(t)\le\CB/\ell\le\eps$ for $t\ge t_\eps$ throughout the class, and $\seq(t)\le\sBK(2t)\le\sBK(t)$ by Lemma~\ref{lem:info} and monotonicity. Each eigenvalue in $[0,1/t]$ contributes at least $e^{-1}$ to $\tr e^{-tD}$, so $\cN_t\le e\,\tr e^{-tD}$. For the last statement, suppose first that $n\le n_0$ along a subsequence. Every side is then at most $n_0$, and the argument of Remark~\ref{rem:gap} with $\ell=n_0$ gives $\lambda_2(D)\ge\mu_{n_0}$, which, evaluated at $\beta=\beta_1$ and $\alpha=\alpha_0$, bounds $\tau$ uniformly along the subsequence, a contradiction; so $n\to\infty$. Taking $t=\tau\ge t_\eps$ gives the rest.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:spectator}]
+The terms of $H'$ are those of $H$, so $d,b,J_0$ are unchanged, and $D'_{\mathrm{HB}}$ is by definition the heat bath of $H'$. The Gibbs law of $H'$ is $\pi\otimes u^{\otimes V}$ with $u$ uniform on $\{-1,1\}$, whose entropy is that of $\pi$ plus $n\log2$. Given all other sites, the pair $(x_i,\sigma_i)$ has law $\pi(\,\cdot\mid x_{V\setminus\{i\}})\otimes u$, so for a function $f$ of $x$ alone, $G'_if=G_if$. Thus the functions of $x$ form a subspace invariant under $D'_{\mathrm{HB}}$, on which it acts as $\DHB$. Every eigenvector of $\DHB$ is an eigenvector of $D'_{\mathrm{HB}}$, orthogonal to the constants if it was, so $\lambda_2(D'_{\mathrm{HB}})\le\lambda_2(\DHB)$ and the relaxation time can only grow. The sequence with spectators has the fixed parameters $d,b,J_0$, alphabet size $2q$, inverse temperature $\beta$ and $\alpha=1$, so Corollary~\ref{cor:kauzmann} applies to it with $\beta_1=\beta$ and $\alpha_0=1$, which gives the last sentence.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:refresh}]
+With $H=0$ the sites are independent, and a single site has $I-G_i$ with eigenvalues $0$ and $1$; hence $\tr e^{-tD}=(1+e^{-\eps t})^n$. The heat kernel of one site is $e^{-\eps t}I+(1-e^{-\eps t})G_i$, with $G_i$ the fair refresh, so each site keeps its letter with probability $(1+e^{-\eps t})/2$ and otherwise holds the opposite letter: a binary symmetric channel with crossover $(1-e^{-\eps t})/2$. The information is additive over the independent sites. At $t=1/\eps$ the two densities are $\log(1+e^{-1})$ and $\log2-h((1-e^{-1})/2)$. This dynamics satisfies \eqref{eq:rate} with $\alpha=\eps$, and the term $\log(1/\alpha)$ in \eqref{eq:ceiling} absorbs exactly the growth of $\log t$.
+\end{proof}

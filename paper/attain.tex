@@ -1,0 +1,62 @@
+\section{The ceiling is attained: proof of Theorem~\texorpdfstring{\ref*{thm:B}}{B}}\label{sec:attain}
+
+The material is a fixed spatial packing of memory modules of geometrically growing sizes. A module of size $N$ has $2^{N/2}$ basins whose stationary average exit rates are $e^{-\Omega(\beta N)}$ and occupies a cube of side $O(N^{1/(d-1)}(1+\log N))$; it therefore contributes order $N$ to the log trace up to times $e^{\Omega(\beta N)}$, on $O(N^{d/(d-1)}(1+\log N)^d)$ sites. Packing every size at a summable density gives the lower bound at every time.
+
+\subsection{Basins give slow modes}
+
+\begin{lemma}[Basins]\label{lem:basin}
+Let $-D$ be the generator of a Markov chain on a finite set, reversible with respect to $\mu$, with rates $r(x,y)$. Let $A_1,\dots,A_M$ be disjoint sets of positive $\mu$-mass and $Q(A,A^c)=\sum_{x\in A,y\notin A}\mu(x)r(x,y)$. Then $D$ has at least $M$ eigenvalues, counted with multiplicity, in $[0,\Lambda]$, where $\Lambda=2\max_zQ(A_z,A_z^c)/\mu(A_z)$. Consequently $\tr e^{-tD}\ge M/e$ for $0\le t\le1/\Lambda$ (for every $t\ge0$ if $\Lambda=0$).
+\end{lemma}
+
+\begin{proof}
+For $f=\sum_za_z\one_{A_z}$, $\|f\|^2_\mu=\sum_z|a_z|^2\mu(A_z)$. Only pairs leaving some basin contribute to
+\begin{equation*}
+ \langle f,Df\rangle_\mu=\frac12\sum_{x,y}\mu(x)r(x,y)|f(x)-f(y)|^2.
+\end{equation*}
+A pair between two basins costs at most $2|a_z|^2+2|a_{z'}|^2$ and a pair from a basin to the rest costs $|a_z|^2$; by reversibility,
+\begin{equation*}
+ \langle f,Df\rangle_\mu\le2\sum_z|a_z|^2Q(A_z,A_z^c).
+\end{equation*}
+The indicators are nonzero in $L^2(\mu)$ because the masses are positive, and orthogonal because the sets are disjoint, so they span an $M$-dimensional space on which the Rayleigh quotient is at most $\Lambda$; the min--max principle gives the eigenvalues. Each contributes at least $e^{-t\Lambda}\ge e^{-1}$ to the trace.
+\end{proof}
+
+No uniform lower bound on the masses $\mu(A_z)$ is needed. The quantity $Q(A_z,A_z^c)/\mu(A_z)$ is the stationary average rate of escape from $A_z$; individual configurations of $A_z$ may escape much faster.
+
+\subsection{Modules}
+
+The modules are register-graph memories: a bounded-degree expanding parity code whose variables are carried by thick ferromagnetic wires, with each check enforced by a check register. They are the memories of the companion paper \cite[Section~6]{dm26}, where they are run by a synchronous dynamics; here they are run by the heat bath. For $d=2$, Appendix~\ref{app:modules} gives the layout and proves the following estimate in full. For $d\ge3$ the layout is the routed one constructed in the proof of \cite[Theorem~B]{dm26}, in its Section~6.4 (Lemmas~6.5 and~6.6), which we import; the rest of the proof, with every temperature dependence explicit, is the same in every dimension and is given in Appendix~\ref{app:modules}.
+
+\begin{proposition}[Modules]\label{prop:module}
+\firmlines Let $d\ge2$ and $p=d-1$; for $d\ge3$ use the layout constructed in the proof of \cite[Theorem~B]{dm26} (Appendix~\ref{app:modules-layout}). There are a finite alphabet, a range $r$, positive couplings $J_{\mathrm f},J_{\mathrm c}$, and constants $\beta_0,\kappa,C_d>0$ and $N_{\mathrm{cut}}$ such that for every even $h$ with $N=\nobreak h^p\ge\nobreak N_{\mathrm{cut}}$ there is a finite-range Hamiltonian $H^{(N)}$ on a cube of side $W(N)\le\nobreak C_dN^{1/p}(1+\nobreak\log N)$, with the given alphabet, range at most $r$, and incidence scale bounded independently of $N$, whose unit-rate heat bath at every $\beta\ge\beta_0$ has at least $2^{N/2}$ eigenvalues in $[0,e^{-\kappa\beta N}]$. Consequently, for $\beta\ge\beta_0$ and $t\le e^{\kappa\beta N}$,
+\begin{equation}\label{eq:module}
+ \log\tr e^{-tD^{(N)}}\ \ge\ c_0N,\qquad c_0=\tfrac14\log2 .
+\end{equation}
+\end{proposition}
+
+The eigenvalue count comes from Lemma~\ref{lem:basin}: the basins are the sets of configurations whose reference word lies within a fixed fraction of $N$ of a codeword, and a shell estimate (Lemma~\ref{lem:shell}) bounds the stationary average exit rate of every basin by $e^{-\kappa\beta N}$, uniformly~in~$\beta\ge\beta_0$.
+
+\subsection{A fixed packing}
+
+\begingroup\firmlines Put $N_j=2^{p(j+j_0)}$ for $j\ge1$, with $j_0$ such that $N_1\ge\max\{N_{\mathrm{cut}},8\}$; let $W_j\ge W(N_j)$ be integers with $W_j\le C2^j(j+1)$, and let $f_j=\frac12(j+1)^{-2}$, so that $\sum_{j\ge1}f_j<\frac12$. A \emph{padded module} of scale $j$ is the cube of side $W_j$ carrying a copy of $H^{(N_j)}$ in a corner, all its other sites carrying the same alphabet with no interaction; we write $D^{(N_j)}$ for its unit-rate heat bath on all $W_j^d$ sites. A site without interaction contributes a factor $1+(q-1)e^{-t}\ge1$ to the trace, so \eqref{eq:module} holds for the padded module as well. On the orthant $\N^d$ consider the dyadic shells $[0,2^{m+1})^d\setminus[0,2^m)^d$, $m\ge0$. Each is a union of $2^d-1$ cubes of side $2^m$; partition these into aligned tiles of side $B_m=2^{\lfloor3m/4\rfloor}$. In every tile of shell $m$ reserve disjoint slabs, perpendicular to the first axis, of widths $\lfloor f_jB_m\rfloor$ for $1\le j\le\lfloor m/2\rfloor$, fill each slab with the grid of complete cubes of side $W_j$ that starts at its lower corner, and place a padded module of scale $j$ in each such cube. All other sites carry the same alphabet with no interaction. Let $H$ be the sum of all these terms. It is a site-dependent Hamiltonian on $\N^d$ with fixed alphabet, range at most $r$ and bounded incidence scale, chosen independently of $\beta$.\par\endgroup
+
+Since $W_j/(f_jB_m)\le C'2^{m/2}(m+1)^3\,2^{-3m/4}$ for $j\le m/2$, the ratio tends to zero uniformly in the allowed $j$. Hence there is $m_0\ge2$ such that for $m\ge m_0$ every allowed scale $j$ occupies, in complete cubes, at least a fraction $c_2f_j$ of every tile of shell $m$, and this fraction tends to $f_j$ as $m\to\infty$ at each fixed $j$. Since $m_0\ge2$, the scale $j=1$ is allowed in every such shell.
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref*{thm:B}}{B}}
+
+Fix $\beta\ge\beta_0$ and $L$, and let $m(L)$ be the largest $m$ with $2^{m+1}\le L$. The shell $m(L)$ lies inside the box $[0,L)^d$ and contains at least $c_3L^d$ sites. The Hamiltonian $H_L$ is a sum of terms acting on disjoint blocks of sites: the complete padded modules inside the box, the modules cut by its boundary (with only their terms inside the box), and single sites with no interaction. The heat bath of $H_L$ is accordingly a sum of generators acting on different tensor factors of $L^2(\pi)$, and its trace is the product of the traces of the blocks, each at least $1$. If $L\ge L_0:=2^{m_0+1}$ and $j\le\lfloor m(L)/2\rfloor$, the shell $m(L)$ contains at least $c_3c_2f_jL^d/W_j^d$ complete padded modules of scale $j$, so by \eqref{eq:module}
+\begin{equation}\label{eq:scale}
+ s_L(t)\ \ge\ c_4\,f_j\,\frac{N_j}{W_j^d}\qquad\text{for }t\le e^{\kappa\beta N_j},\ j\le\lfloor m(L)/2\rfloor .
+\end{equation}
+Let $t_{\max}(L,\beta)=e^{\kappa\beta N_{\lfloor m(L)/2\rfloor}}$ and $C=\kappa N_1$. For $e^{C\beta}\le t\le t_{\max}$ let $j$ be the least index with $t\le e^{\kappa\beta N_j}$. Then $N_j\le2^p\log t/(\kappa\beta)$: for $j=1$ because $t\ge e^{\kappa\beta N_1}$, and for $j\ge2$ because $N_{j-1}<\log t/(\kappa\beta)$. Since $W_j^d\le C''N_j^{d/p}(1+\log N_j)^d$ and $d/p=1+1/p$,
+\begin{equation*}
+ f_j\frac{N_j}{W_j^d}\ \ge\ \frac{N_j^{-1/p}}{2C''(j+1)^2(1+\log N_j)^d}\ \ge\ c\,\frac{(\beta/\log t)^{1/p}}{\bigl[1+\log(1+\log t/\beta)\bigr]^{d+2}},
+\end{equation*}
+\begingroup\firmlines using $N_j^{-1/p}\ge\frac12(\kappa\beta/\log t)^{1/p}$, and that a constant times $1+\nobreak\log(1+\nobreak\log t/\beta)$ bounds $j+1$ and $1+\log N_j$, which holds because $2^{p(j+j_0)}=N_j\le2^p\log t/(\kappa\beta)$. This proves~\eqref{eq:attain}.\par\endgroup
+
+For the volume limit at fixed $t$, write $n^{-1}\log\tr e^{-tD}$ as the sum, over the blocks, of their log traces divided by $L^d$. Tiles of shell $m$ have side at most $L^{3/4}$, so the tiles cut by the boundary of the box occupy $O(L^{d-1/4})=o(L^d)$ sites, and the shells $m\le m(L)-K$ occupy a fraction at most $2^{-Kd}$. Every complete tile of a given shell has the same pattern, and as $m\to\infty$ the fraction of a tile occupied by complete padded modules of scale $j$ tends to $f_j$ for each fixed $j$, while scales $j>J$ occupy at most $\sum_{j>J}f_j$, with per-site log traces at most $\log q$. The density therefore converges to $\sum_jf_j\phi_j(t)+(1-\sum_jf_j)\phi_0(t)$, where $\phi_j(t)=W_j^{-d}\log\tr e^{-tD^{(N_j)}}$ is the per-site log trace of a padded module, padding included, and $\phi_0(t)=\log(1+(q-1)e^{-t})$ is that of a site without interaction. The bound \eqref{eq:scale} passes to the limit, and with $t_{\max}\to\infty$ the limit satisfies \eqref{eq:attain} for every $t\ge e^{C\beta}$. \qed
+
+\begin{remark}[Constants and temperature]\label{rem:attain}
+The material is fixed: the alphabet, the range, the couplings and the layout are chosen once, and for each $L$ the box restriction is a finite-range Hamiltonian on the torus to which Theorem~\ref{thm:A} applies with the same $b,q,J_0$. The threshold $L_0$ is the one the proof uses; it is astronomically large, and we do not show that a threshold of this size is necessary. The exponent $d+2$ of the polylogarithm is a loss in the proof, from $f_j$ and the wire width.
+
+Some low temperature is needed, because at high temperature the trace entropy of every material in the class of Theorem~\ref{thm:A} decays like a power of $t$. Put $\rho=((2b+1)^d-1)(1-e^{-2\beta J_0})$ and suppose $\rho<1$. Changing the letter at a site $j\ne i$ changes the energy differences between the letters at $i$ by at most $2J_0$, so it changes the conditional law at $i$ in total variation by at most $1-e^{-2\beta J_0}$, and only if $i$ and $j$ are at distance at most $b$. Run two heat baths of a cell with frozen exterior, started from words that differ at one site $j$, with common clocks and, at each update, a maximal coupling of the two conditional laws. The disagreement at $j$ disappears at rate $1$, and new disagreements appear at total rate at most $\rho$. By the triangle inequality along Hamming paths and the semigroup property, this gives $\|\nabla P_tf\|_\infty\le e^{-(1-\rho)t}\|\nabla f\|_\infty$ for the heat-bath semigroup $P_t$ of the cell and every $f$, where $\nabla f$ is the largest change of $f$ under a change at one site. A real eigenfunction with eigenvalue $\lambda>0$ has $\nabla f\ne0$ and $\nabla P_tf=e^{-\lambda t}\nabla f$, so $\lambda\ge1-\rho$: every frozen cell has heat-bath gap at least $1-\rho$, whatever the exterior. By the remark after Lemma~\ref{lem:form}, $D\succeq\alpha(1-\rho)N$, and the proof of Lemma~\ref{lem:volume} with $\alpha(1-\rho)$ in place of $\mu_\ell$ gives $\sBK(t)\le\CB/\ell$ whenever $t\alpha(1-\rho)\ge\ell^d\log q$. Taking the largest such $\ell$, $\sBK(t)\le2\CB(\log q/(t\alpha(1-\rho)))^{1/d}$ once $t\alpha(1-\rho)\ge\log q$, so $\log t\le d\log(1/s)+O(1)$ at $s=\sBK(t)$: the upper bound requires only a logarithm of $1/s$, not the surface term~$\beta s^{-(d-1)}$.
+\end{remark}

@@ -1,0 +1,49 @@
+\section{Kinetic constraints: proof of Theorem~\texorpdfstring{\ref*{thm:D}}{D}}\label{sec:east}
+
+The East model is facilitated from the left: a site can change only if its left neighbour is vacant. To create a vacancy at distance $2^k$ to the right of a fixed vacancy, $k+1$ vacancies must be present at once inside the evolving region to its right \cite{cdg01}; at low temperature this energetic and combinatorial bottleneck makes relaxation super-Arrhenius, with time scale $\exp(\beta^2/(2\log2))$ \cite{cfm14,cfm16,ht24}. We isolate one bottleneck in each block of length $L_*=2^k$ and count the blocks. In this section $\log_2$ is the base-two logarithm and $\log$ is natural.
+
+\paragraph{Forced blocks.} A \emph{forced block} of length $L$ is the East model on $\{0,1,\dots,L-1\}$ in which site $0$ is always unconstrained, as if a vacancy were fixed at site $-1$, and site $i\ge1$ is constrained by site $i-1$. It is irreducible, because any configuration can be emptied by creating vacancies from left to right and any target can then be built from right to left, and it is reversible with respect to the product law with vacancy density $q_{\mathrm v}$.
+
+\begin{lemma}[One slow mode per block]\label{lem:block}
+Let $b_*\ge64$, $k=\lfloor b_*\rfloor-1$ and $L_*=2^k$. The forced block of length $L_*$ has a positive eigenvalue $\lambda\le1/t_\beta$.
+\end{lemma}
+
+\begin{proof}
+\emph{The imported bottleneck.} In the coordinates of \cite{cfm16} the block is $\{1,\dots,L_*\}$ and the fixed vacancy is at $0$. Since $1/q_{\mathrm v}=1+e^\beta>2^{b_*}>2^k$, the block is in the setting of \cite[Theorem~4.1]{cfm16} in dimension $d=1$ with $n=k$. In the proof of that theorem \cite[Section~4]{cfm16}, Chleboun, Faggionato and Martinelli construct a set $A_*$ of configurations of the block that contains the configuration whose only vacancy is the rightmost site and does not contain the vacancy-free configuration. For every configuration of its internal boundary $\partial A_*$, the configurations of $A_*$ from which one move leads out of $A_*$, their algorithm produces distinct vacant sites $z_1,\dots,z_S$ of $\{0,1,\dots,L_*\}$, with $S\ge k+1$ and exactly one site outside the block in the full sequence, namely the fixed vacancy at $0$ \cite[Section~4.2]{cfm16}. Among the first $k+1$ sites there are therefore at least $k$ distinct vacancies in the block; the outside site need not lie among them. With $\mathcal Z$ the number of such prefixes $(z_1,\dots,z_{k+1})$, the union bound gives
+\begin{equation*}
+ \pi(\partial A_*)\ \le\ q_{\mathrm v}^k\,\mathcal Z,\qquad \mathcal Z\ \le\ \frac{2^{3d(k+1)}\,2^{d\binom k2}}{k!\,d^k}=\frac{2^{3(k+1)+\binom k2}}{k!}\quad(d=1),
+\end{equation*}
+the count in \cite[Section~4.2.1, Eq.~(4.5) in the arXiv PDF and Eq.~(36) in its HTML rendering]{cfm16} and the mass bound in \cite[Section~4.3]{cfm16}. We use only this combinatorial part of their proof, not their probability estimates for small $q_{\mathrm v}$.
+
+\emph{The Rayleigh quotient.} Every rate is at most $1$ and every configuration has at most $L_*$ neighbours, so the Dirichlet form of the indicator satisfies
+\begin{equation*}
+ \cE(\one_{A_*})=\sum_{x\in A_*,y\notin A_*}\pi(x)r(x,y)\le L_*\pi(\partial A_*)\le L_*q_{\mathrm v}^k\mathcal Z.
+\end{equation*}
+\begingroup\firmlines Since $q_{\mathrm v}\le e^{-\beta}=2^{-b_*}$ and $L_*\le2^{b_*-1}$, we have $q_{\mathrm v}L_*\le\frac12$; hence the configuration with only the rightmost site vacant has probability $q_{\mathrm v}(1-\nobreak q_{\mathrm v})^{L_*-1}\ge\nobreak q_{\mathrm v}(1-\nobreak q_{\mathrm v}L_*)\ge\nobreak q_{\mathrm v}/2$, and the vacancy-free configuration has probability $(1-q_{\mathrm v})^{L_*}\ge\frac12$. So $\pi(A_*)\ge q_{\mathrm v}/2$ and $\pi(A_*^c)\ge\frac12$. The function $\one_{A_*}-\pi(A_*)$ is orthogonal to the constants, its Rayleigh quotient is $\cE(\one_{A_*})/(\pi(A_*)\pi(A_*^c))$, and the block is irreducible, so the min--max principle gives a positive eigenvalue
+\begin{equation*}
+ \lambda\ \le\ 4L_*\,q_{\mathrm v}^{k-1}\,\frac{2^{3(k+1)+\binom k2}}{k!}.
+\end{equation*}\endgroup
+
+\emph{The exponent.} Write $k=b_*-\theta$ with $1\le\theta<2$. Using $L_*=2^k$, $\log_2q_{\mathrm v}\le-b_*$ and $k\ge1$,
+\begin{align*}
+ \log_2\lambda\ &\le\ 2+k-(k-1)b_*+3(k+1)+\tbinom k2-\log_2k!\\
+ &=\ -\frac{b_*^2}2+\frac{9b_*}2+5+\frac{\theta^2-7\theta}{2}-\log_2k!\ \le\ -\frac{b_*^2}2+\frac{9b_*}2+2,
+\end{align*}
+\firmlines since $\log_2k!\ge0$ and $\theta^2-7\theta\le-6$ for $1\le\theta<2$. The right side is at most $-b_*^2/3$ exactly when $b_*^2-27b_*-12\ge0$, which holds for $b_*\ge28$, in particular for $b_*\ge64$. Hence $\lambda\le\nobreak2^{-b_*^2/3}=\nobreak e^{-\beta^2/(3\log2)}=\nobreak1/t_\beta$. At $b_*=64$ the margin is $682.7$ bits when the term $\log_2k!$ is kept; Appendix~\ref{app:programs} checks the inequality in exact arithmetic at every integer $b_*$ from $64$ to~$400$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $n\ge2$. Partition the ring $\Z/n\Z$ into $\lfloor n/L_*\rfloor$ consecutive blocks of length $L_*$ and one shorter block. Add to the East generator the heat-bath moves at the leading site of each block when its left neighbour is occupied. Since $n\ge2$, the left neighbour is a different site, so these added terms are nonnegative forms, reversible for the same product law, and the new generator $D_{\mathrm f}$ satisfies $D_{\mathrm f}\succeq D_{\mathrm{East}}$; by min--max $\lambda_j(D_{\mathrm{East}})\le\lambda_j(D_{\mathrm f})$ for every $j$. In $D_{\mathrm f}$ each block is a forced block, and no constraint reaches across blocks, so $D_{\mathrm f}$ is the sum of the forced-block generators acting on different tensor factors. By Lemma~\ref{lem:block} every full block has the eigenvalue $0$ and an eigenvalue at most $1/t_\beta$, and the short block has trace at least $1$. Therefore
+\begin{equation*}
+ \tr e^{-t_\beta D_{\mathrm{East}}}\ \ge\ \tr e^{-t_\beta D_{\mathrm f}}\ \ge\ (1+e^{-1})^{\lfloor n/L_*\rfloor},
+\end{equation*}
+which gives the first inequality of \eqref{eq:east}; the second follows from $L_*\le2^{b_*-1}=e^\beta/2$. The vacancy-free word cannot move and no configuration can reach it, so it is an isolated state and contributes exactly $1$ to the trace. Every configuration with at least one vacancy reaches the all-vacant configuration by creating vacancies to the right of an existing one, around the ring, and reversing these paths shows that all active configurations communicate. The trace over them is the full trace minus $1$; since the full trace tends to infinity with $n$ and $\log(x-1)\ge\log x-\log2$ for $x\ge2$, the bound on the limit inferior is unchanged.
+
+The East Hamiltonian has $q=2$, $b=1$ and $J_0=1$, so for $d=1$ the first line of \eqref{eq:ceiling} with $\alpha=1$ reads $\log t<13\beta+2\log(2\CB/s)+\log(2\log2)$, which is \eqref{eq:east-ceiling} at $t=t_\beta$. Taking logarithms, the right side of \eqref{eq:east} exceeds that of \eqref{eq:east-ceiling} as soon as
+\begin{equation*}
+ \frac{\beta^2}{6\log2}-\frac{15\beta}{2}\ >\ \log(2\CB)+\tfrac12\log(2\log2)-\log\bigl(2\log(1+e^{-1})\bigr),
+\end{equation*}
+a constant below $2.2$, which holds for all $\beta>32$ and in particular for $b_*\ge64$. At $b_*=64$ the numbers are those stated, computed in two arithmetics by the program of Appendix~\ref{app:programs}.
+\end{proof}
+
+\paragraph{What the comparison shows.} Both sides of the comparison use the same Hamiltonian and temperature, the same product equilibrium law, the time units fixed by the unit-rate heat bath, and the same time. The ceiling \eqref{eq:east-ceiling} covers every reversible dynamics of that Hamiltonian satisfying \eqref{eq:rate} with $\alpha=1$; for another fixed $\alpha>0$ it acquires a factor $\alpha^{-1/2}$, and the separation persists for large $\beta$. The East model violates \eqref{eq:rate}, and Theorem~\ref{thm:D} shows that this violation is load-bearing. The comparison is between a lower bound on the East trace entropy and an upper bound on that of every dynamics in the class, at one time $t_\beta$ for each $\beta$; the first lower bound in \eqref{eq:east} decreases with $\beta$ in steps, and we do not claim that the East trace entropy itself is monotone in $\beta$. In one dimension the ceiling is Arrhenius in form, $t\lesssim e^{13\beta}/s^2$, so Theorem~\ref{thm:D} separates a super-Arrhenius time from an Arrhenius ceiling; it says nothing about kinetically constrained models in $d\ge2$ against the two-dimensional ceiling. At each fixed $\beta$ the East model has a positive spectral gap in infinite volume \cite{cmrt08}; what the constraint changes is how long a given density of slow modes can last.
